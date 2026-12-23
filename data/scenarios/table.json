@@ -1,0 +1,33 @@
+{
+  "id": "house-table-v2",
+  "changes": {
+    "hand": [
+      3,
+      1
+    ],
+    "fund": {
+      "O18": 3,
+      "O36": 5
+    }
+  },
+  "appraise": true,
+  "flat": true,
+  "shifts": {
+    "R05": "Meal prep",
+    "R06": "Tutoring",
+    "R07": "Haircuts",
+    "R08": "Ironing",
+    "R09": "Repairs"
+  },
+  "names": {
+    "O08": "Vanity restoration",
+    "O04": "Fresh uniforms",
+    "O18": "Water rebate",
+    "F44": "Washstand",
+    "F36": "Power tools",
+    "F39": "Bike stand",
+    "O36": "House party"
+  },
+  "edition": 2,
+  "premium": true
+}

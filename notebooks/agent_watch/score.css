@@ -1,0 +1,9 @@
+.entry.scoreRead{border:1px solid #ecdda526;background:#081f1e6e;line-height:1.35}
+.entry.scoreRead.selected{background:#183831;box-shadow:inset 3px 0 var(--p)}
+.scoreRead small{font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.scoreRead strong{display:block;color:#ffd687;font-variant-numeric:tabular-nums;font-size:1.08em;margin-top:3px}
+.dialRead{color:#ffc5af;font-weight:750;font-size:13px;padding:5px 12px}
+.mathSlip{background:#fffdf3;border:1px solid #decfae;border-radius:9px;padding:13px 16px;font-size:15px;line-height:1.42;margin:12px 0;font-variant-numeric:tabular-nums}
+.handling{border-top:1px dashed #c5b48a;display:flex;gap:3px 15px;flex-wrap:wrap;margin-top:9px;padding-top:7px;font-size:13px;color:#496355}
+.handling b{color:#183831}
+#voice:disabled{opacity:.5;cursor:help}

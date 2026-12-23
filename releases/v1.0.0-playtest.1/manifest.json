@@ -1,0 +1,10 @@
+{
+  "version": "v1.0.0-playtest.1",
+  "edition": "icon",
+  "players": 4,
+  "sha256": {
+    "Mental-Rental-Rules.pdf": "4b60f411738cabc105f43ca46fd5caa89a2d22e6b590d4bbf5636449f5212cd1",
+    "cards.json": "0f826f98b5943df0de93e4e7a6e31453b77014bfe51a719ab55e0fcf88b889f5",
+    "engine.zip": "a1a3bb170abd798be6b5836d5679b7b81fb4034fae769999801b33356c7b105e"
+  }
+}

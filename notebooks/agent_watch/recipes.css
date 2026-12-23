@@ -1,0 +1,36 @@
+.chain{display:grid;grid-template-columns:88px 22px 88px auto;gap:10px;align-items:center;padding:12px;background:#e6d3ab82;border-radius:12px;margin:8px 0}
+.chain .miniCard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #ae966a;padding:6px;height:100%;background:#fffae9;color:#30443c;box-shadow:0 3px #bb9c6a,0 4px 7px #64462140;font-size:12px;line-height:1.1}
+.miniCard .art{width:46px;height:44px}
+.chain>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-left:6px;font-size:14px;line-height:1.3}
+.chain small{color:#536259;font-size:12px}
+.chain b{font-size:18px}
+.chain .sig{padding:4px}
+.chain .sig svg{width:13px;height:13px}
+.piece .alternate .sig{left:0;right:auto;border-radius:5px}
+.piece .alternate.waiting .sig{opacity:.5;box-shadow:none}
+.piece .alternate.used .sig{box-shadow:0 0 0 2px #ffbd3c,0 3px 5px #60330a55}
+.piece .pairNumber{position:absolute;top:4px;left:50%;transform:translateX(-50%);border-radius:50%;width:1.45em;line-height:1.45;text-align:center;background:#153f36;color:#fff5d4;box-shadow:0 0 0 1.5px #ffbd3c,0 2px 3px #49320c55;font-size:clamp(10px,5cqw,13px)}
+.powerText{background:#fffbf0;padding:14px 16px;border-radius:10px;border:1px solid #e1c798;font-size:17px;line-height:1.4}
+.shortBid{background:#ffd1b8;color:#842f13;font-weight:800}
+.grid.powers{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.powers .pick{padding:10px 12px 13px;justify-content:flex-start;align-items:flex-start;gap:8px;line-height:1.3;font-weight:500;text-align:left;border-top:5px solid var(--sig,#db653d);box-shadow:0 3px #c7ab7a,0 5px 7px #71501e1c}
+.powers .pick .name{font:700 18px/1.1 var(--display)}
+.powers .pick small{display:block;font:700 12px/1.4 'Avenir Next',system-ui,sans-serif;color:#576354}
+.powers .row{justify-content:flex-start;gap:9px}
+.powers .art{width:49px;height:45px}
+.powers .symbols{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650;flex-wrap:wrap}
+.powers .sig{font-size:12px;padding:2px 6px;gap:4px}
+.powers .sig .line{width:13px;height:13px}
+.supportValue{display:inline-block;background:#ffda7e;color:#433114;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:800;line-height:1.25;box-shadow:inset 0 -1px #a9742e88}
+.piece:has(.supportValue){gap:1px}
+.piece .supportValue{font-size:clamp(8px,4.6cqw,11px);padding:1px 3px;white-space:nowrap}
+.chain .supportValue{margin:3px 0}
+@media(max-width:525px){
+  .chain{grid-template-columns:65px 19px 65px auto;padding:8px;gap:4px}
+  .chain .miniCard{font-size:10px}
+  .chain>div,.chain b{font-size:12px}
+  .chain small{font-size:10px}
+  .chain .supportValue{font-size:11px;padding:2px 4px}
+  #sheet td,#sheet th{font-size:12px;padding:6px 3px}
+  .grid.powers{grid-template-columns:1fr}
+}

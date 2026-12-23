@@ -1,0 +1,16 @@
+{
+  "id": "side-hustles-v1",
+  "wage": 6,
+  "max_fee": 3,
+  "shifts": {
+    "R05": {"name":"Catering", "pay":9, "draw":""},
+    "R06": {"name":"House party", "pay":5, "draw":"opportunities"},
+    "R08": {"name":"Wash service", "pay":8, "draw":""},
+    "R09": {"name":"Repairs", "pay":8, "draw":"furnishings"}
+  },
+  "contracts": {
+    "O08": {"name":"Bike overhaul", "room":"R09", "pay":11},
+    "O21": {"name":"Wedding catering", "room":"R05", "pay":12},
+    "O39": {"name":"Hotel laundry", "room":"R08", "pay":13}
+  }
+}

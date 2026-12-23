@@ -1,0 +1,24 @@
+{
+  "version": "paired-win-v1",
+  "training_hash": "4a20974a7158a417939c104ed61f2408b85731c7ecb8f8a0f8ffd97d005e6316",
+  "intercept": -0.006821721184,
+  "weights": {
+    "price": 0.02733267517,
+    "setup": 0.002857248527,
+    "points": 0.846655110467,
+    "alternative": -0.243079487717,
+    "ready": 0.049552114192,
+    "shared": 0.028957846845,
+    "time": 0.118886504857,
+    "actions": 0.010194555147,
+    "spare": -0.014377995161,
+    "short_after_install": 0.012874729651,
+    "seller_relief": -0.049065477671,
+    "seller_lead": 0.011089415161,
+    "lead": 0.10124464991,
+    "progress": -0.056510557291,
+    "reaches_target": -0.078000439377,
+    "price_time": -0.099831132302,
+    "points_time": -1.019817157526
+  }
+}

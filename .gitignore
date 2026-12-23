@@ -1,6 +1,21 @@
+# Python & local simulation artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+outputs/
+tmp/
+
+# Rust & Godot scaffold
 /target/
 /godot/.godot/
+
+# OS, secrets & local agent config
 .DS_Store
+.codex-attachments/
 .env
 .env.*
 !.env.example

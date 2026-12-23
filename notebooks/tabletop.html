@@ -1,0 +1,832 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mental Rental • Lease replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% 35%,#276259,#123d39 70%,#10312f);color:#fff5dc;font:14px "Avenir Next",system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(35deg,#ffffff04 0 1px,transparent 1px 4px)}
+main{max-width:1460px;padding:14px 2.4vw 20px;margin:auto}header,nav,.line,.head,.resources,.rack,.bank,.chips,.split{display:flex;align-items:center;gap:9px}header,.split{justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.045em}h1{font-size:clamp(26px,3vw,44px);font-style:italic;text-shadow:1px 3px #112d29}h1 span{color:#ffbf65}
+small,.tag{font-size:10px;letter-spacing:1.35px;font-weight:800;text-transform:uppercase}.tag{color:#a4d6c7}
+button,select{background:#123631;color:inherit;border:1px solid #ffffff38;border-radius:8px;padding:8px 11px;font:inherit;font-weight:650;cursor:pointer}
+button:hover,select:hover{border-color:#ffcf82}button:disabled{opacity:.4}#go{background:#ffcb73;color:#302a20;min-width:82px;border-color:#ecb263;box-shadow:0 3px #a3643e}
+nav{margin:10px 0 14px;background:#0b2c2ab8;border-radius:15px;padding:10px 13px;flex-wrap:wrap}input{flex:1;min-width:80px;accent-color:#ffca71}#position{font-variant-numeric:tabular-nums;font-size:12px}
+#players{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mat{min-width:0;background:#113430aa;border-radius:15px;border:1px solid #ffffff29;padding:10px 12px 5px;position:relative;box-shadow:inset 0 2px 4px #10201d33}
+.mat.active{box-shadow:0 0 0 2px var(--c),0 0 30px #fff2}.face{width:36px;height:36px;filter:drop-shadow(1px 2px 1px #11272088);flex:none}
+.head{gap:6px}.head b{font-size:17px;color:var(--c)}.head span{font-size:12px;opacity:.83}.head strong{margin-left:auto;white-space:nowrap;font-size:12px}
+.resources{margin:7px 0;font-size:12px;gap:6px;flex-wrap:wrap}.resources b{font-size:16px}.money,.act,.claim{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid #ffe693;border-radius:50%;background:#ffbe46;color:#79440e;box-shadow:0 2px #ac651e,1px 3px 3px #0005;font:bold 15px Georgia}
+.act{background:#fff0d1;color:#4b4038;border-color:#e7d1ac;box-shadow:0 2px #ac9677;font: bold 15px system-ui}.claim{width:12px;height:12px;background:var(--c);border:1px solid #ffffff92;box-shadow:0 2px #0006}
+.chips{gap:2px;margin-left:auto}.rack{height:96px;justify-content:center;gap:0;padding:5px 0;position:relative}
+.card{display:inline-flex;align-items:center;flex-direction:column;justify-content:space-between;width:65px;height:87px;flex:none;position:relative;border:3px solid #fff6de;border-radius:6px;background:#e1efe2;color:#253632;padding:2px;box-shadow:0 2px #bc9c73,1px 4px 6px #251d1566;overflow:hidden;font:bold 9px Georgia;cursor:pointer;vertical-align:middle}
+.card.opp{background:#f8d8b6}.card svg{width:100%;height:44px}.card label{text-align:center;line-height:1;pointer-events:none}.card i{font:800 8px system-ui;display:flex;justify-content:space-between;width:100%}
+.rack .card{transform:rotate(var(--angle)) translateY(var(--lift));margin:0 var(--gap);transition:transform .18s}
+.rack .card:hover,.rack .card:focus{transform:translateY(-15px) scale(1.32);z-index:4}
+#table{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(305px,1fr);gap:16px;margin-top:16px}
+#board{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:9px;background:#744839;border:3px solid #dcaf78;border-radius:16px;box-shadow:0 5px #563b2f,0 8px 16px #08181570;min-height:378px}
+.room{position:relative;background:repeating-linear-gradient(90deg,#fff1 0 19px,#0001 19px 20px),var(--floor,#eed6ac);border-radius:5px;box-shadow:inset 1px 3px 6px #572b203d;color:#422f25;padding:7px;min-height:108px}
+.room b{position:relative;font:700 14px Georgia;z-index:1}.room small{float:right;letter-spacing:0;color:#715d46}
+.room>.art{position:absolute;right:6%;bottom:4%;width:63%;height:74%;opacity:.85}.room .face{position:absolute;left:9px;top:34%}.pieces{display:flex;gap:3px;position:absolute;bottom:7px;left:8px}
+.pieces .card{width:41px;height:58px;border-width:2px;font-size:7px;box-shadow:0 0 0 2px var(--c),1px 4px 4px #0006}.pieces .card svg{height:28px}.pieces .card i{font-size:6px}
+.bank{margin-top:14px;justify-content:center;gap:16px;flex-wrap:wrap}.bank b{font-size:12px}.pile{border:3px solid #fff0cb;border-radius:5px;background:repeating-linear-gradient(45deg,#ca684d 0 4px,#bd5944 4px 8px);box-shadow:0 2px #73503c,0 4px #fff0cb,0 6px #684531;padding:6px 9px;font:bold 16px Georgia}
+aside{background:#fff2d7;color:#2a3632;border-radius:15px;padding:17px 18px;box-shadow:0 4px #bb986a,0 9px 16px #071f1c60;min-width:0}
+aside .tag{color:#7f6544}aside h2{font-size:25px;margin:7px 0}aside p{line-height:1.45}#feed{display:grid;gap:7px;margin:10px 0}
+.note{padding:8px 11px;background:#f4e4c6;border-radius:9px;font-size:13px;border-left:4px solid var(--c,#b39566)}.note:last-child{background:white}.note b{font-size:14px}.note p{font-size:12px;margin-top:3px;color:#555447}
+aside .line{margin:7px 0}.gain{font-weight:bold;color:#246348}.bad{color:#ad412a}details{font-size:12px;cursor:pointer}summary{font-weight:700}footer{font-size:12px;color:#b5d5cb;margin-top:17px}
+dialog{border:0;border-radius:16px;background:#fff3da;color:#243f36;width:min(440px,90vw);padding:23px}dialog::backdrop{background:#081c1a99}dialog button{color:white;float:right}dialog svg{max-height:160px;width:100%}dialog p{margin:10px 0;line-height:1.6}.flying{position:fixed!important;z-index:40;pointer-events:none;margin:0!important}
+@media(max-width:1030px){main{padding:10px}.mat{padding:7px 6px}.head span{display:none}.rack .card{width:53px;height:79px}.room b{font-size:12px}.chips{margin-left:0}.resources{gap:4px}.room small{display:none}#table{gap:10px;grid-template-columns:1.48fr 1fr}aside{padding:12px}.pieces .card{width:33px}}
+@media(max-width:760px){#players{grid-template-columns:1fr 1fr}#table{grid-template-columns:1fr}#players{gap:6px}.rack{height:80px}aside{grid-row:1}#board{min-height:340px}.room{padding:4px}nav{gap:4px}nav input{order:9;flex-basis:80%}.pieces{left:3px}.head .face{width:28px}.card{width:49px}header .line{flex-wrap:wrap}}
+
+#table{grid-template-columns:minmax(225px,1fr) minmax(370px,min(37vw,465px)) minmax(300px,1.17fr);align-items:start}
+#board{aspect-ratio:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;padding:8px;perspective:1100px}
+.tile{position:relative;transform-style:preserve-3d}
+.tile .room,.reverse{position:absolute;inset:0;min-height:0;backface-visibility:hidden;border-radius:6px;box-shadow:0 3px #45271b, inset 1px 3px 6px #572b203d}
+.reverse{transform:rotateY(180deg);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#194d48 0 7px,#215852 7px 12px);border:4px solid #f6dea8;outline:1px solid #f6dea8;outline-offset:-9px}
+.reverse span{font:bold italic 24px Georgia;border:2px solid #f6dea8;padding:9px;border-radius:50%;background:#16413b;color:#f6dea8}
+.room .face{width:26%;height:auto;top:25%;left:4%}.pieces{max-width:92%;left:4%;gap:2px}
+.pieces .card{width:clamp(27px,2.7vw,38px);height:50px}.pieces .card:not(:first-child){margin-left:-5px}
+.pieces .card:hover{transform:translateY(-8px) scale(1.25);z-index:2}
+.bank{gap:7px;row-gap:12px}.bank b{font-size:11px}.pile{padding:4px}
+#chat{border:1px solid #ffffff30;background:#0e2d2bdd;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;height:clamp(410px,40vw,509px);box-shadow:0 4px #0c2926}
+#chat .split{padding:12px 14px;background:#ffffff0a;border-bottom:1px solid #ffffff18}
+#chat h2{font-size:21px}#messages{scrollbar-color:#518079 #103430;overflow:auto;scrollbar-width:thin;padding:0 13px 10px;flex:1;overscroll-behavior:contain}
+.msg{display:flex;gap:9px;align-items:start;padding:11px 0;border-bottom:1px solid #ffffff13;font-size:13px;line-height:1.35}
+.msg strong{color:var(--c)}.msg small{color:#97bfb4;font-size:9px;margin-left:7px}
+.msg .face{width:30px;height:30px}.msg p{margin-top:3px}.msg:last-child{border:none}
+.sys{color:#c3dbcd;padding:10px 0;font-size:12px;line-height:1.45}
+#chat button{margin:9px;background:#22534c}#chat button:hover{color:#ffcb73}
+#table aside{max-height:clamp(420px,40vw,510px);overflow:auto}
+@media(max-width:1030px){#table{grid-template-columns:minmax(0,1fr) minmax(360px,1.35fr)}#chat{grid-column:1;grid-row:1;height:clamp(405px,51vw,510px)}#table section{max-width:465px;width:100%;justify-self:center}#table aside{grid-column:1/-1;grid-row:2}#feed{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#table{display:flex;flex-direction:column;align-items:center}#chat,#table aside{width:100%}#chat{height:260px;order:1}#table aside{order:2}#feed{grid-template-columns:1fr}.room b{font-size:11px}.pieces .card{height:43px}.pieces .card svg{height:19px}}
+#supply{display:flex;justify-content:space-evenly;align-items:center;gap:10px;padding:13px 9px 15px;background:#103831;border-radius:13px;margin-bottom:10px}
+.stock{display:flex;gap:10px;align-items:center;font-size:12px}.stock span{display:block;color:#b9d9ce;font-size:11px}
+.stack{display:grid;place-items:center;font:bold italic 19px Georgia;color:#fff0cd;width:43px;height:58px;flex:none;border:3px solid #fae6be;border-radius:6px;background:repeating-linear-gradient(45deg,#237769 0 4px,#296559 4px 7px);box-shadow:0 2px #714232,0 4px #efdaae,0 5px #6a4131,0 7px #e0bb92;outline:1px solid #ffeaaf;outline-offset:-6px}
+.stack.orange{background:repeating-linear-gradient(-45deg,#be523b 0 4px,#d37149 4px 7px)}
+.stack.empty{opacity:.55;box-shadow:none;border-style:dashed}
+.pickup{transform-style:preserve-3d}.pickup>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}.pickup .card{transform:rotateY(180deg)}
+.payment{background:#102d29;border:2px solid;border-radius:8px;padding:6px 9px;color:#fff4cb;box-shadow:0 3px 7px #0005;font-size:13px}
+#pot{background:#1f5a4d;border-color:#f2ca7b;color:#ffd777}
+#table aside{max-height:clamp(335px,34vw,450px)}.contribution{padding:4px 0;border-bottom:1px solid #dbcca9}.contribution .face{width:26px;height:26px}.contribution span{margin-left:auto}.contribution strong{min-width:32px;text-align:right}
+progress{width:100%;margin:9px 0;accent-color:#28715d}#right{min-width:0}
+@media(max-width:1030px){#right{grid-column:1/-1;width:100%}}@media(max-width:760px){#right{order:2}#supply{flex-wrap:wrap}}
+ .privilege{position:absolute;left:5px;top:26px;padding:2px 4px;background:#fff3cf;color:#54371e;border-radius:4px;font:bold 10px system-ui;z-index:1}
+ .privilege.used{text-decoration:line-through;opacity:.68}
+ .leader{position:absolute;right:5px;top:26px;font-size:10px;font-weight:800;padding:1px 5px;background:#ffefcd;color:#322820;border-radius:8px;z-index:1;box-shadow:0 1px 3px #0004}
+ .ballots{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+ .ballots td,.ballots th{font-size:12px;padding:6px 2px;border-bottom:1px solid #d9c4a2;text-align:center}
+ .ballots .bad{background:#ffd9bb;font-weight:800}
+ @media(prefers-reduced-motion:no-preference){.unsealed td{animation:flip .48s ease-out}@keyframes flip{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}}
+#guide{font-size:13px;padding:6px 10px}
+#guide[hidden]{display:none}
+#inspect:has(.catalog){width:min(790px,93vw)}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px}
+.catalog article{padding:12px;border-radius:10px;background:#f6e4be;border-left:4px solid #387364}
+.catalog article p{font-size:13px;line-height:1.35;margin:5px 0}
+.catalog article small{color:#615546;font-size:10px}
+#detail h3{margin:18px 0 9px}
+#lease:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#102e2bd9;border:1px solid #fff2;border-radius:12px;margin:-4px 0 12px;padding:8px 13px;font-size:13px;font-variant-numeric:tabular-nums}
+#lease[data-danger="true"]{background:#6b2c25;border-color:#ffa781}
+#lease strong{color:#ffcf86}#marks{display:flex;gap:4px}
+#marks i{width:19px;height:19px;line-height:17px;text-align:center;border:1px solid #fff6;border-radius:50%;font-weight:900;font-style:normal}
+#marks .hit{background:#ff966e;color:#492219;border-color:#ffd3a0}
+#lease progress{width:clamp(85px,13vw,200px);height:12px;accent-color:#96daba}
+#lease progress.short{accent-color:#ffbd65}#coverage{margin-left:auto}
+header .line{flex-wrap:wrap}
+.act.spent{opacity:.36;transform:translateY(5px);filter:grayscale(1)}
+.trophy{font:700 12px system-ui;color:#ffdfa0;padding:3px 7px;background:#fff1;border:1px solid #fff3;white-space:nowrap}
+#active{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ongoing{font:700 12px system-ui;padding:5px 9px;background:#ffdec0;color:#633e2d}
+.money.bundle{width:34px;height:26px;border-radius:24px;font:bold 13px system-ui;box-shadow:0 3px #a7631f,0 5px #ffdb93,0 7px #a7631f}
+.bank{flex-wrap:wrap}
+#story .banked{font-size:13px;color:#255548;font-weight:700;margin:6px 0}
+#detail .card .art{width:100%;height:44px}
+#detail .line{align-items:center;margin:8px auto}
+#detail button.card{float:none;flex:none;color:#433932}
+.edition3 .room small{display:block}
+.edition3 .room .privilege{max-width:calc(100% - 48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edition3 .room .privilege.locked{background:#f4efde;color:#675c50}
+.edition3 .room .leader{max-width:42px}
+.edition3 .rack .facedown{background:repeating-linear-gradient(-45deg,#ab422d 0 4px,#b94d34 4px 8px);color:#fff5dc;justify-content:center;text-align:center;gap:5px;font:700 10px/1.1 system-ui;outline:1px solid #ffdeae;outline-offset:-4px}
+.edition3 .rack .facedown b{font:bold italic 21px Georgia}
+@media(max-width:420px){.edition3 .room b{font-size:10px}.edition3 .room small{font-size:9px}}
+@media(max-width:760px){.trophy{padding:2px}.resources{row-gap:8px}}
+</style>
+<main><header><h1>Mental <span>Rental</span></h1><div class="line"><button hidden id="guide">House guide</button><small id="seed" class="tag"></small><b id="calendar"></b><span id="strikes"></span></div></header>
+<nav><button id="back" aria-label="Previous step">◀</button><button id="go">▶ Play</button><button id="next" aria-label="Next step">▶</button>
+<select id="speed" aria-label="Playback speed"><option value="4600">½×</option><option value="2300" selected>1×</option><option value="1150">2×</option><option value="720">3×</option></select>
+<input aria-label="Replay position" id="seek" type="range" min="0" value="0"><span id="position"></span>
+<select id="jump" aria-label="Jump to month"></select><select id="deals" aria-label="Jump to negotiation"></select><select id="moments" aria-label="Jump to moment"></select></nav>
+<div id="lease" hidden role="status"><span id="marks" aria-hidden="true"></span><b id="record"></b><strong id="risk"></strong><b id="coverage"></b><progress id="funds" aria-label="Household rent coverage"></progress><span id="gap"></span></div>
+<div id="players"></div><div id="table"><div id="chat"><div class="split"><h2>House chat</h2><small class="tag">Simulated</small></div><div id="messages" role="log" aria-label="Housemate conversation"></div><button id="setup">↻ Replay setup</button></div><section><div id="board"></div><div class="bank"><span id="pot" class="money">$</span><b id="invoice">Rent</b><span id="bank" class="money">$</span><b>Bank</b><span id="clock" class="act">⌛︎</span><b>Spent actions</b><span id="discard" class="pile">↺</span><b>Events</b><span id="active"></span></div></section>
+<div id="right"><div id="supply"><div class="stock"><div class="stack" id="furnishings">F</div><b>Furnishings<span id="furnishingsCount"></span></b></div><div class="stock"><div class="stack orange" id="opportunities">O</div><b>Opportunities<span id="opportunitiesCount"></span></b></div></div><aside><div class="split"><small class="tag" id="event"></small><small id="count"></small></div><div id="story" aria-live="polite"></div></aside></div></div>
+<footer class="split"><span>Research view · All hands revealed to you. Each bot sees only its hand and public information.</span><span>Click cards to inspect · Space to play · ← → to step</span></footer></main>
+<dialog id="inspect"><button id="close">Close</button><div id="detail"></div></dialog>
+<script>
+const game=__GAME__, steps=game.steps, $=id=>document.getElementById(id)
+const houseEdition=game.table?.edition>=3
+if(houseEdition){
+ document.title='Mental Rental · Table v'+game.table.edition+' · Lease '+game.seed
+ document.body.classList.add('edition3')
+}
+const colors={P1:'#ff9476',P2:'#82cafa',P3:'#ffc958',P4:'#baa1ef'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function svg(body,view='0 0 100 76'){return '<svg class="art" viewBox="'+view+'" fill="none" stroke="#433932" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'}
+function rect(x,y,w,h,c,r=4){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function circle(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function path(d,c='none'){return '<path d="'+d+'" fill="'+c+'"/>'}
+function face(p){
+ const n=+p[1],hair=['','#653729','#263d42','#a85029','#392635'][n],skin=['','#ffd1a3','#ad6c4c','#f9bb88','#f2ab74'][n]
+ let art=circle(38,38,35,colors[p])+circle(38,38,26,hair)+circle(38,39,22,skin)
+ art+=n===1?path('M15 36Q15 4 43 13Q62 17 60 33L43 23Q33 35 15 36',hair):n===2?circle(22,21,9,hair)+circle(37,16,10,hair)+circle(52,22,10,hair):n===3?path('M14 31Q15 6 40 11Q61 10 63 31Z','#32816c')+rect(11,26,54,7,'#79ae8b'):circle(45,12,11,hair)+path('M15 32Q19 8 46 17L61 34L31 23Z',hair)
+ return svg(art+circle(30,39,1.8,hair)+circle(47,39,1.8,hair)+path('M34 49Q38 53 43 49')+(n===2||n===4?circle(29,39,7,'none')+circle(47,39,7,'none')+path('M36 39H40'):''),'0 0 76 76').replace('class="art"','class="face"')
+}
+const cream='#fff5d7',wood='#c78355',red='#e77d54',blue='#71b2bb',mint='#6ca68a',gold='#ffc65c'
+__ART__
+function clocks(p){
+ if(!game.table)return '<span class="act">⌛︎</span>'.repeat(p.actions||0)+(p.actions?'':'—')
+ return [0,1].map(i=>'<span class="act '+(i<p.actions?'':'spent')+'">⌛︎</span>').join('')
+}
+function trophy(p){
+ if(!game.table)return ''
+ const title=p.goals.map(k=>game.cards[k].name+' +'+game.cards[k].vp+'★').join(' · ')
+ return '<button class="trophy" id="goals'+p.player+'" data-player="'+p.player+'" title="'+esc(title||'No goals banked')+'">▤ '+p.goals.length+'</button>'
+}
+function timeline(s){
+ if(!game.table)return
+ $('clock').hidden=true
+ $('clock').style.display='none'
+ $('clock').nextElementSibling.hidden=true
+ const once=game.table.once
+ if(once){
+  $('discard').textContent='×'
+  $('discard').title='Used Opportunities stay out of play'
+ }
+ $('discard').nextElementSibling.textContent=once?'Used · '+s.discards.opportunities:'Discard'
+ $('active').innerHTML=s.effects.map(effectButton).join('')
+}
+function effectButton(k){
+ const c=game.cards[k]
+ const text=(c.op==='discount'?'−':'+')+'$'+c.effect.amount
+ return '<button class="ongoing" data-inspect="'+esc(k)+'" title="'+esc(ruleText(k))+'">'+esc(c.name)+' · '+text+'</button>'
+}
+function settleCards(old,now,s,prev){
+ for(const [k,v] of Object.entries(old)){
+  if(now[k])continue
+  const owner=s.players.find(p=>p.goals.includes(k))
+  const dest=game.table&&owner?'goals'+owner.player:game.table&&s.effects.includes(k)?'active':'discard'
+  const target=box(dest)
+  fly(v.node,v.rect,{...target.toJSON(),width:24,left:target.left+target.width/2-12})
+ }
+ if(game.table&&prev.effects.length&&!s.effects.length){
+  $('discard').animate([{transform:'rotate(-20deg)'},{transform:'rotate(0deg)'}],{duration:470})
+ }
+}
+function slideToken(id,q,p){
+ const tokens=$(id).children
+ for(let i=0;i<tokens.length;i++){
+  if((i<q.actions)===(i<p.actions))continue
+  tokens[i].animate([{transform:'translateY('+(i<p.actions?5:0)+'px) rotateX(180deg)'},{transform:'translateY('+(i<p.actions?0:5)+'px) rotateX(0)'}],{duration:450})
+ }
+}
+function goalText(g){
+ const room=game.rooms[g.room]?.name
+ switch(g.op){
+ case 'control_room':return 'Control the '+room+' key.'
+ case 'own_item_in_room':return 'Own '+(g.type==='Amenity'?'an amenity':'décor')+' in the '+room+'.'
+ case 'own_alongside_other':return 'You and another housemate both have items in the '+room+'.'
+ case 'control_communal_rooms':return 'Control at least '+g.count+' shared rooms.'
+ case 'own_items':return 'Have at least '+g.count+' one-slot furnishings installed.'
+ case 'cash_and_amenities':return 'Have at least $'+g.min_cash+' left and '+g.installed_amenities+' or more Amenities installed.'
+ default:return ''
+ }
+}
+function inspectBank(id){
+ stop()
+ const p=steps[index].players.find(p=>p.player===id)
+ const list=p.goals.map(k=>'<div class="line">'+card(k,id,false)+'<p><b>'+esc(game.cards[k].name)+' · '+game.cards[k].vp+' ★</b><br>'+esc(goalText(game.cards[k].goal))+'</p></div>').join('')
+ $('detail').innerHTML='<h2>'+id+' · Banked goals</h2><p>These points are permanent. Bank one eligible card after paid rent.</p>'+list
+ if(!$('inspect').open)$('inspect').showModal()
+}
+function art(id){
+ if(game.table&&/^[FO]/.test(id))return houseArt(id)
+ let a=''
+ if(id.startsWith('R0')&&+id.slice(1)<5||['F08','F42'].includes(id)){
+ const quilt=[red,blue,mint,'#b197c4'][+id.slice(1)-1]||blue
+ a=rect(10,8,59,63,wood)+rect(14,12,51,55,cream)+rect(19,15,40,14,'#fff')+rect(14,31,51,36,quilt)+path('M14 39H65M24 45V61M55 45V61')+rect(73,12,22,23,wood)+circle(84,23,7,gold)
+ }else if(['R05','F12','F14'].includes(id))a=rect(5,6,90,31,cream)+rect(10,10,32,22,blue)+path('M22 8V20H28')+rect(53,8,38,25,'#878682')+circle(64,20,8,red)+circle(81,21,6,cream)+rect(22,48,56,18,wood)+circle(45,56,6,mint)
+ else if(['R06','F24','F26'].includes(id))a=rect(5,9,86,41,mint,10)+rect(12,21,36,26,'#a8cda8')+rect(48,21,36,26,'#a8cda8')+rect(4,18,12,33,mint)+rect(81,18,12,33,mint)+rect(24,23,15,16,gold)+rect(24,57,50,14,wood,7)
+ else if(id==='R07')a=rect(3,11,65,43,cream,17)+rect(9,16,53,32,'#bce6e9',14)+circle(24,29,5,'white')+circle(34,37,3,cream)+path('M5 32H17V38')+rect(74,18,22,37,cream)+circle(85,36,8,blue)
+ else if(['R08','F44','F05'].includes(id))a=rect(10,7,48,60,cream)+circle(34,42,17,blue)+circle(34,42,12,'#bce1d9')+path('M11 20H57M18 14H30')+circle(49,14,3,red)+rect(65,37,29,29,wood)+rect(67,30,25,8,red)+rect(66,21,26,9,cream)
+ else if(['R09','F34'].includes(id))a=circle(19,51,16,cream)+circle(80,51,16,cream)+path('M19 51L36 28L49 51H19M49 51L67 26H35L29 18H40M80 51L64 15H75')+circle(49,51,5,red)
+ else if(['F01','F11','F41'].includes(id))a=path('M50 48Q5 39 15 12Q48 7 50 48Q48 9 83 8Q92 41 50 48',mint)+path('M31 41H69L63 69H37Z',red)+path('M37 50H63M50 40V11')+circle(50,12,9,gold)
+ else if(['F02','F22'].includes(id))a=rect(27,62,44,6,wood)+rect(47,30,5,31,wood)+path('M31 8H68L81 39H17Z',gold)+path('M66 39V54')+circle(66,54,3,red)
+ else if(id==='F17')a=rect(23,6,50,63,red)+rect(29,24,39,36,'#68504a')+circle(59,15,4,mint)+circle(64,47,7,cream)+rect(36,37,24,19,cream)+path('M49 24V32')
+ else if(id==='F06')a=rect(12,5,75,48,wood)+rect(18,10,63,36,blue)+path('M49 53V62M34 63H64M27 25L38 15M32 34L49 17')
+ else if(id==='F43'||id==='F23')a=circle(50,37,33,wood)+circle(50,37,27,id==='F23'?'#474250':blue)+(id==='F23'?circle(50,37,9,red):path('M32 35L47 20M37 47L61 22'))
+ else if(id.startsWith('O'))a=rect(28,7,44,61,cream)+path('M38 21H61M38 30H59M38 39H50')+circle(63,50,18,gold)+path('M69 43Q56 39 57 47L68 52Q70 61 56 57M63 39V61')
+ else a=rect(11,6,78,63,wood)+rect(17,12,66,51,cream)+circle(64,27,10,gold)+path('M17 55L37 28L51 45L61 36L83 58V63H17Z',id==='F33'?red:mint)
+ return svg(a)
+}
+function card(k,owner='',real=true){
+ const c=game.cards[k]
+ return '<button class="card '+(c.goal.op?'opp':'')+'" '+(real?'data-key="'+esc(k)+'"':'')+' data-inspect="'+esc(k)+'" title="'+esc(game.table?[c.name,owner,c.goal.op?goalText(c.goal):c.category+' · '+c.slots+' slot'+(c.slots===1?'':'s')].filter(Boolean).join(' · '):c.name+' '+owner)+'" style="--c:'+(colors[owner]||'transparent')+'"><i><span>'+cost(c)+'</span><span>'+c.vp+'★</span></i>'+art(k.slice(0,3))+'<label>'+esc(c.name)+'</label></button>'
+}
+function inHand(k,id,s){
+ if(!s.arrivals?.includes(k))return card(k,id)
+ const label=s.month===game.months?'Too late':'Next month'
+ return '<button class="card opp facedown" data-key="'+esc(k)+'" data-inspect="'+esc(k)+'" title="Received during rent · cannot score this month"><b>O</b>'+label+'</button>'
+}
+function player(p,s){
+ const id=p.player,hand=p.hand.map(x=>x.split(' ')[0]),n=hand.length
+ const active=s.actor===id||s.kind==='TRADE_COMMITTED'&&s.facts.offer.participants.includes(id)
+ const gap=Math.min(-2,(Math.min(290,Math.max(135,innerWidth/(innerWidth<=760?2:4)-55))/Math.max(n,1)-(innerWidth<=1030?53:65))/2)
+ const cards=hand.map((k,i)=>'<div style="--angle:'+((i-(n-1)/2)*4)+'deg;--lift:'+Math.abs(i-(n-1)/2)*2+'px;--gap:'+gap+'px">'+inHand(k,id,s)+'</div>').join('')
+ return '<section data-zone="'+id+'" class="mat '+(active?'active':'')+'" style="--c:'+colors[id]+'"><div class="head">'+face(id)+'<b>'+id+'</b><span>'+esc(game.rooms[p.bedroom].name)+'</span>'+trophy(p)+'<strong>'+p.points+' ★</strong></div>'+
+ '<div class="resources"><span class="money" id="cash'+id+'">$</span><b>$'+p.cash+'</b> cash <span id="time'+id+'" title="Actions left this month">'+clocks(p)+'</span><span class="chips" title="Unused ownership tokens">'+('<i class="claim"></i>').repeat(game.tokens-p.items.length)+'</span></div><div class="rack">'+(cards||'<small>Empty hand</small>')+'</div></section>'
+}
+function shiftLabel(id,s,occupied){
+ const job=game.jobs?.shifts[id]
+ if(!game.elegant||!job)return game.powers?.rooms[id]?.name||game.territory?.keys?.[id]
+ const boost=s.effects.reduce((n,k)=>n+(game.cards[k].op==='work_bonus'?game.cards[k].effect.amount:0),0)
+ const pay=game.table?.room_income?game.wage+occupied+boost:job.pay
+ return '$'+pay+(game.table?' '+job.name:' shift')
+}
+function room(id,s){
+ const r=game.rooms[id],items=s.items.filter(x=>x.room===id),used=items.reduce((a,b)=>a+b.slots,0)
+ const leader=s.players.find(p=>p.controls.includes(r.name))
+ const label=leader?'♛ '+leader.player:'Tie'
+ const flag=used&&(!game.elegant||game.territory.keys[id])?'<span class="leader" title="Room control by occupied slots" style="background:'+(leader?colors[leader.player]:'#fff0ce')+'">'+label+'</span>':''
+ const ability=game.powers?.rooms[id],perk=shiftLabel(id,s,used)
+ const badge=houseEdition?shiftBadge(id,s,perk,leader):perk?'<span title="'+esc(ability?.text||perk)+'" class="privilege '+(s.spent_keys.includes(id)?'used':'')+'">'+esc(perk)+'</span>':''
+ const floor=['#ebc7a5','#ebc7a5','#ebc7a5','#ebc7a5','#e8daaf','#e7bb92','#b9dcd3','#ced9be','#c7c8b8'][+id.slice(1)-1]
+ return '<div class="room" data-zone="'+id+'" style="--floor:'+floor+'"><small>'+used+'/'+r.slots+'</small><b>'+esc(r.name.replace(' bedroom',''))+'</b>'+flag+badge+art(id)+s.players.filter(p=>p.bedroom===id).map(p=>face(p.player)).join('')+'<div class="pieces">'+items.map(x=>card(x.key,x.owner)).join('')+'</div></div>'
+}
+function shiftBadge(id,s,perk,leader){
+ if(!perk)return ''
+ const spent=s.spent_keys.includes(id)
+ const reason=spent?'Key spent this month':leader?leader.player+' holds the key':'A sole leader is needed to use the key'
+ const style=spent?'used':leader?'':'locked'
+ return '<span title="'+esc(perk+' · '+reason)+'" class="privilege '+style+'">'+esc(perk)+'</span>'
+}
+const signed=v=>(v>0?'+':'')+v
+function gain(e){return '<span class="'+(e.delta>=e.threshold?'gain':'bad')+'">'+signed(e.delta)+'</span>'}
+function tradeSignals(e){
+ if(!e.signals)return ''
+ const labels={cash:'Cash',competition:'Rival advantage',safety:'Rent',trust:'Trust',trade:'Trade value'}
+ const u=e.buyer_use
+ const use=u?'<br>Seller’s estimate · '+esc(game.rooms[u.room].name)+' · $'+u.installation+' to install · '+u.shifts_needed+' shifts needed · up to $'+u.extra_income+' extra on one shift<br>Worth $'+u.value+' to buyer · Estimated gain after paying $'+Math.abs(e.cash-e.projected)+' is $'+u.surplus+(u.finish_risk?' · Could win':''):''
+ return '<br>'+Object.entries(e.signals).filter(([,v])=>v).map(([k,v])=>labels[k]+' '+signed(v)).join(' · ')+use
+}
+function sellerNote(x){
+ const pct=n=>(100*n).toFixed(1)+'%'
+ if(!x.menu)return 'Seller model · Taking this counter changes my estimated win chance by '+(100*x.win_change).toFixed(2)+' percentage points.'
+ const row=x.menu[x.price-1]
+ return 'Seller model · Original ask $'+x.original_price+' → $'+x.price+'. At this price I expect '+pct(row.accept)+' acceptance and '+pct(row.counter)+' counteroffers.'
+}
+function priceOptions(x){
+ const value=n=>x.strategy_margin===undefined?(100*n).toFixed(2)+' pp':n.toFixed(2)+' utility'
+ return '<br><b>Predicted responses by asking price</b>'+x.menu.map(row=>
+   '<br>'+(row.price===x.price?'✓ ':'')+'$'+row.price+' · '+Math.round(row.accept*100)+'% buy · '+Math.round(row.counter*100)+'% counter'+(row.bid?' at $'+row.bid:'')+' · expected '+value(row.expected)).join('')
+}
+function note(s){
+ const f=s.facts,o=f.offer,[item,money]=o.terms,price=money.value,e=f.evaluation
+ let line='',reason='',more=''
+ if(s.kind==='OFFER_CREATED')line='Offers '+esc(game.cards[item.value].name)+' to '+item.target+' for $'+price
+ if(s.kind==='COUNTEROFFER_CREATED')line='Counters at $'+price
+ if(s.kind==='OFFER_REJECTED')line='Rejects $'+price
+ if(s.kind==='OFFER_ACCEPTED')line='Accepts $'+price
+ if(s.kind==='TRADE_COMMITTED')line='Sold · '+item.target+' pays '+item.source+' $'+price
+ if(e){
+ const orig=Math.abs(e.cash-e.projected)
+ reason='At $'+orig+' my gain is '+gain(e)+' (need +'+e.threshold+'). '+(f.counter?'At $'+price+' it’s '+gain(f.counter)+'. ': '')+esc(f.reason)+'.'
+ if(e.learned){
+   const lift=e.learned.win_change
+   const why=lift&&Math.abs(lift)<.0001?(lift<0?'Passing':'Buying')+' has an estimated edge under 0.01 percentage points':esc(f.reason)
+   reason='Buyer model · '+why+'. The original bot would '+(e.learned.baseline_accept?'buy.':'pass.')
+ }
+ more='<details><summary>Why? · Cash $'+e.cash+' → $'+e.projected+' · Reserve $'+e.rent+'</summary>Item value '+e.item_value+' · '+Object.entries(e.components).map(([k,v])=>k+' '+signed(v)).join(' · ')+(e.signals?tradeSignals(e):'<br>Rent risk adjustment '+signed(e.rent_effect))+' · Utility '+e.before+' → '+e.after+(f.counter?'<br>Revised cash $'+f.counter.projected+(f.counter.signals?tradeSignals(f.counter):' · Rent adjustment '+signed(f.counter.rent_effect))+' · Utility '+f.counter.after:'')+'</details>'
+ }else reason=esc(f.reason)
+ if(e?.learned)more=more.replace('</summary>','</summary>Original estimate · ')
+ if(e?.learned_seller){
+   reason=sellerNote(e.learned_seller)
+   if(e.participation)reason+=' Offering instead of keeping has an estimated edge of '+(100*e.participation.win_change).toFixed(2)+' percentage points.'
+   if(e.learned_seller.menu)more=more.replace('</details>',priceOptions(e.learned_seller)+'</details>')
+ }
+ const tint=colors[s.actor]||colors[item.source]||'#b39566'
+ const name=game.planner?.profiles?.[s.actor]?.name
+ if(name)line=esc(name)+' · '+line
+ return '<div class="note" style="--c:'+tint+'"><b>'+(s.actor?s.actor+' · ':'')+line+'</b><p>'+reason+'</p>'+more+'</div>'
+}
+function historyNote(f){
+ const records=f.past_bills
+ if(!records||!Object.keys(records).length)return ''
+ const rows=Object.entries(records).sort().map(([p,[help,broken,short]])=>
+  '<tr><th>'+esc(p)+'</th><td>'+help+'</td><td>'+short+'</td><td>'+broken+'</td></tr>').join('')
+ let last=''
+ if(f.last_swap){
+  const [m,owner,actor,card]=f.last_swap
+  last='<p>Month '+m+' · '+esc(actor)+' displaced '+esc(owner)+'’s '+esc(game.cards[card].name)+' here.</p>'
+ }
+ return '<details class="note"><summary style="cursor:pointer">Bot memory · past rent'+(last?' and room history':'')+'</summary>'+last+
+  '<table class="ballots"><thead><tr><th>Seat</th><th>Paid extra</th><th>Paid less</th><th>Broke word</th></tr></thead><tbody>'+rows+'</tbody></table><small>Months compared with the $'+(game.rent/4)+' share. This bill is excluded.</small></details>'
+}
+function planNote(f){
+ if(!game.planner||!f.reason?.includes('Plan against'))return '<p>'+esc(f.reason)+'</p>'
+ const [target,plan]=f.reason.split(' · ')
+ return '<div class="note"><small>Bot forecast · research only</small><p>'+esc(target)+'</p><b>'+esc(game.elegant?plan.replaceAll('Event','Play'):plan)+'</b></div>'
+}
+function keyNote(f){
+ const util=(f.utilities||[]).map(k=>'<div class="note"><b>'+esc(game.cards[k].name)+'</b> · '+esc(ruleText(k))+'</div>').join('')
+ if(!f.room_talk?.length)return util
+ if(game.table?.ask_first&&f.action==='Play')return '<div class="note"><b>Making space</b><p>'+esc(f.room_talk.join(' '))+'</p></div>'+util
+ const k=f.key
+ if(game.jobs?.shifts[k?.room]){
+  const job=game.jobs.contracts[f.card?.slice(0,3)]||game.jobs.shifts[k.room]
+  const gross=f.after-f.before+k.fee
+  const title=job.name+' · '+game.rooms[k.room].name
+  const boost=gross-game.wage-k.reward
+  const source=game.table?.room_income&&f.action==='Work'?'$'+game.wage+' work + $'+k.reward+' for filled slots'+(boost?' + $'+boost+' bonus':'')+' · ':''
+  const split=source+'Gross $'+gross+(k.fee?' − $'+k.fee+' to '+k.owner:'')+' · Take home $'+(gross-k.fee)
+  const deck=job.draw?' · Draw from '+job.draw:''
+  return '<div class="note"><b>'+esc(title)+'</b><p>'+esc(split+deck)+'</p><p>'+esc(f.room_talk.join(' '))+'</p></div>'+util
+ }
+ const title=k?game.rooms[k.room].name+' · +$'+k.reward+(k.nearby&&game.territory.adjacent?' including neighbour bonus':''):'Access refused'
+ const effect=game.powers?.rooms[k?.room]?.text
+ return '<div class="note"><b>'+esc(title)+'</b><p>'+esc(f.room_talk.join(' '))+'</p>'+(effect?'<p>'+esc(effect)+'</p>':'')+'</div>'+util
+}
+function installNote(s){
+ if(!houseEdition||s.facts.action!=='Play')return ''
+ const f=s.facts,prev=steps[index-1]
+ const challenge=f.intent.mode==='challenge'
+ const returned=f.intent.returns.map(k=>{
+  const before=prev.items.find(i=>i.key===k)
+  return esc(before.name)+' → '+before.owner+'’s hand'+(challenge&&before.owner===s.actor?' to free a marker':'')
+ })
+ const room=game.rooms[f.room],name=room.name
+ const control=s.players.find(p=>p.controls.includes(name))
+ const payment=f.intent.payment||0
+ const title=challenge?'Challenge · +$'+game.challenge+' fee':'Installed · $'+(f.before-f.after-payment)+(payment?' to bank + $'+payment+' to '+f.intent.approvals[0]:'')
+ if(challenge&&game.table?.challenge_key&&!game.table.ask_first&&game.challenge===2){
+  const rival=prev.items.find(i=>i.owner!==s.actor&&f.intent.returns.includes(i.key))
+  if(rival)returned.push('Table tip · Would '+esc(rival.owner)+' take $1 to agree? You’d each keep $1 more.')
+ }
+ const key=game.jobs.shifts[f.room]?(control?control.player+' holds the '+name+' key':'Tie in the '+name)+(s.spent_keys.includes(f.room)?' · already spent':''):''
+ return '<div class="note"><b>'+esc(title)+'</b>'+[...returned,esc(key)].filter(Boolean).map(x=>'<p>'+x+'</p>').join('')+'</div>'
+}
+function story(s){
+ const f=s.facts
+ if(s.kind==='TOKEN_TALK')return '<small>Opportunity · Token request</small><h2>'+esc(game.cards[f.card].name)+'</h2><div class="line">'+card(f.card,'',false)+'<b>'+f.cost+' actions needed</b></div><div class="note">'+s.actor+' · '+esc(pitch(s))+'</div>'
+ if(game.rent&&s.kind.startsWith('RENT_'))return rentPanel(s)
+ if(s.deal){
+ const [item,payment]=f.offer.terms
+ return '<div class="line">'+card(item.value,'',false)+'<div><small>'+(f.phase==='rent'?'Rent meeting':f.active?f.active+'’s turn':'Negotiation')+' · Revision '+f.offer.revision+'</small><h2>'+esc(game.cards[item.value].name)+' · $'+payment.value+'</h2>'+item.source+' → '+item.target+' · '+(s.kind==='TRADE_COMMITTED'?'Transferred':s.kind==='OFFER_REJECTED'?'No transfer':'Awaiting settlement')+'</div></div><div id="feed">'+steps.slice(0,index+1).filter(x=>x.deal===s.deal).map(note).join('')+'</div>'
+ }
+ if(s.kind==='ACTION_COMMITTED'){
+ const p=s.players.find(x=>x.player===s.actor)
+ return '<h2>'+s.actor+' · '+(f.action==='End'?'Pass':game.combo&&f.action==='Event'&&game.cards[f.card].cost===0?'Free play · same turn':game.elegant&&f.action==='Event'?'Play':f.action)+'</h2><div class="line">'+(f.card?card(f.card,'',false):face(s.actor))+'<b>'+esc(f.item||(game.planner?f.action:f.reason))+(f.room?' → '+esc(game.rooms[f.room].name):'')+'</b></div>'+(game.table&&f.action==='Event'?'<p>'+esc(ruleText(f.card))+'</p>':'')+installNote(s)+planNote(f)+keyNote(f)+historyNote(f)+'<p>'+Object.entries(f.spent||{}).map(([id,n])=>id+' spent '+n+' ⌛︎').join(' · ')+'</p><div id="feed"><div class="note">Cash $'+f.before+' → $'+f.after+' · Reserve $'+p.rent+'</div><div class="note">'+p.actions+' action'+(p.actions===1?'':'s')+' left this month · '+p.points+' points</div></div>'
+ }
+ if(s.kind==='RENT_SETTLED')return '<h2>'+(s.winner?s.winner+' wins the lease!':s.status==='evicted'?'Household evicted':'Rent inspection')+'</h2><div id="feed">'+s.players.map(p=>'<div class="note" style="--c:'+colors[p.player]+'"><b>'+p.player+' paid $'+f[p.player].paid+' of $'+p.rent+'</b><p>Income $'+f[p.player].income+' · '+p.points+' points'+(f[p.player].goal?' · Banked '+esc(f[p.player].goal):'')+'</p></div>').join('')+'</div>'
+ if(houseEdition)return moveIn()
+ return '<small class="tag">Move-in day</small><h2>Four keys, one lease.</h2><p>'+(game.target?'Reach '+game.target+' points after paid rent or lead at month 12.':'Keep the household afloat for twelve months.')+' The lease ends for everyone at '+game.limit+' strike'+(game.limit===1?'':'s')+'. If the house survives, the highest score wins.</p><div id="feed"><div class="note"><b>Follow the pieces</b><p>Gold coins track cash. Spend an hourglass to act. Coloured discs mark spare ownership tokens.</p></div><div class="note"><b>Watch a deal</b><p>Look for ✓ in the deal menu. Each player prices the same card differently. Expand Why? to inspect their arithmetic.</p></div><div class="note"><b>Inspect a hand</b><p>Click a card for its cost and points. Green cards furnish rooms. Peach cards have an event and a goal.</p></div></div>'
+}
+function moveIn(){
+ const shift=game.table.room_income?'adds $1 per occupied slot':'pays $'+game.elegant.shared_shift
+ return '<small class="tag">Move-in day</small><h2>Four housemates, one lease.</h2>'+
+ '<p>Find $'+game.rent+' together each month. At '+game.limit+' strikes everyone loses. Reach '+game.target+' VP after paid rent or lead after month '+game.months+' to win.</p>'+
+ '<div id="feed"><div class="note"><b>Who has a key?</b><p>Work pays $'+game.wage+'. A room shift '+shift+'. Ask the key holder for a deal before someone else uses it.</p></div>'+
+ '<div class="note"><b>Watch the deal</b><p>Choose a ✓ in the deal menu. Follow the payment and the card. Open Why? to see how each side valued the deal.</p></div>'+
+ '<div class="note"><b>Read the cards</b><p>Click a card for its cost and points. '+(game.table.once?'Opportunities never return to the deck. Use the effect or save the goal.':'Use the House guide for the rules.')+'</p></div></div>'
+}
+let index=0,timer=null
+const box=id=>$(id).getBoundingClientRect()
+function locations(){
+ const positions={}
+ for(const el of document.querySelectorAll('#players [data-key],#board [data-key]'))positions[el.dataset.key]={zone:el.closest('.mat,.room').dataset.zone,rect:el.getBoundingClientRect(),node:el}
+ return positions
+}
+function fly(node,a,b,delay=0,target=null){
+ const el=node.cloneNode(true),dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2
+ el.classList.add('flying')
+ Object.assign(el.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',visibility:'visible',transform:'none'})
+ document.body.append(el)
+ if(target)target.style.visibility='hidden'
+ const animation=el.animate([{transform:'rotate(-6deg)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-48)+'px) scale(1.25) rotate(9deg)',offset:.48},{transform:'translate('+dx+'px,'+dy+'px) scale('+Math.max(.6,b.width/a.width)+')'}],{duration:Math.min(680,+$('speed').value*.69),delay,fill:'both',easing:'ease-in-out'})
+ animation.onfinish=()=>{el.remove();if(target)target.style.visibility=''}
+}
+function lease(s){
+ $('strikes').hidden=game.default_split
+ $('lease').hidden=!game.default_split
+ if(!game.default_split)return
+ const left=game.limit-s.strikes,settled=s.kind==='RENT_SETTLED',revealed=s.facts.kind==='reveal'
+ const total=settled?s.players.reduce((n,p)=>n+s.facts[p.player].paid,0):revealed?game.rent-s.facts.short:s.coverage
+ const gap=game.rent-total
+ const inspection=!settled&&((game.lease_trial==='inspection-v1'&&s.month%3===0)||(game.lease_trial==='renewal-v1'&&s.month>game.months-3))
+ $('lease').dataset.danger=String((left<=1||inspection)&&s.status!=='survived')
+ $('marks').innerHTML=Array.from({length:game.limit},(_,i)=>i<s.strikes?'<i class="hit">×</i>':'<i></i>').join('')
+ $('record').textContent='Strikes '+s.strikes+' / '+game.limit
+ $('risk').textContent=s.status==='evicted'?'Everyone evicted':s.status==='survived'?(s.month<game.months?'Early victory':'Lease completed'):inspection?'Inspection · any miss evicts everyone':left===1?'Final warning · next miss evicts everyone':game.lease_trial==='arrears-v1'?'Short by a share costs two strikes':left+' misses to eviction'
+ $('coverage').textContent=(settled?'Paid':revealed?'Revealed':game.table?'Default shares':'Default incl. income')+' $'+total+' / $'+game.rent
+ $('funds').max=game.rent
+ $('funds').value=total
+ $('funds').classList.toggle('short',gap>0)
+ $('gap').textContent=gap?'$'+gap+' short'+(settled?' · strike added':revealed?' · strike pending':''):(settled?'Paid in full':'Rent covered')
+}
+function fallout(f){
+ if(!f.broken.length)return ''
+ const extra=Object.keys(f.charged).filter(p=>f.charged[p]>f.honest[p])
+ const cost=extra.map(p=>p+' owes $'+(f.charged[p]-f.honest[p])+' more.').join(' ')
+ const unchanged=Object.keys(f.charged).every(p=>f.charged[p]===f.honest[p])
+ const impact=unchanged?'Same payments either way.':cost
+ return impact?'<p class="bad"><b>Compared with keeping every promise</b> · '+esc(impact)+'</p>':''
+}
+function commitments(s){
+ const f=s.facts,show=f.kind==='reveal'
+ const rows=s.players.map(({player:p})=>{
+  const broke=show&&f.broken.includes(p)
+  return '<tr class="'+(broke?'bad':'')+'"><th>'+p+'</th><td>$'+f.pledges[p]+'</td><td>'+(show?'$'+f.votes[p]:'Sealed')+'</td><td>'+(show?'$'+f.charged[p]:'—')+'</td></tr>'
+ }).join('')
+ const limit=game.table?.open_rescue?'Each can offer up to $'+f.gap+' from spare cash. ':''
+ const text=show?(f.short?'Still $'+f.short+' short. '+(f.avoidable?'Keeping promises would have saved a strike.':'Even full pledges would fall short.'):'Rent covered. Spare coins go back to their owners.'):limit+'Everyone decides privately. Step forward to reveal all four choices.'
+ return '<small>Secret top-up · Month '+s.month+'</small><h2>'+(show?'Reveal':'Sealed')+' · $'+f.gap+' gap</h2><p>'+text+'</p>'+(show?fallout(f):'')+historyNote(f)+'<table class="ballots '+(show?'unsealed':'')+'"><thead><tr><th>Seat</th><th>Promise</th><th>Vote</th><th>Due</th></tr></thead><tbody>'+rows+'</tbody></table>'+(show?'<div class="note">'+esc(f.line)+'</div>'+(game.planner?Object.entries(f.reasons).filter(([p])=>f.pledges[p]).map(([p,why])=>'<p><b>'+p+'</b> · '+esc(why)+'</p>').join(''):''):'')
+}
+function rentPanel(s){
+ if(['sealed','reveal'].includes(s.facts.kind))return commitments(s)
+ const f=s.facts,paid=s.kind==='RENT_SETTLED',rows=s.players
+ const amount=id=>paid?f[id].paid:f.shares[id]
+ const total=rows.reduce((sum,p)=>sum+amount(p.player),0)
+ const trades=paid?f[rows[0].player].agreement.trades:f.trades
+ const fallback=paid?f[rows[0].player].agreement.proposer==='landlord':['default','topup'].includes(f.kind)
+ const title=f.kind==='equal'?'Equal split agreed':paid?(s.winner?s.winner+' wins!':s.status==='evicted'?'Evicted':total>=game.rent?'Rent paid':'Rent short'):({proposal:'Proposed split',counter:'Counteroffer',accept:'Collecting votes',default:'Default split',topup:'Voluntary top-up',pledge:'Public pledge'})[f.kind]
+ const caption=f.kind==='equal'?esc(f.line):f.kind==='pledge'?esc(f.line):fallback?('Default $'+game.rent/rows.length+' each, capped at available cash. '+(paid?(total<game.rent?'Rent missed.':'Payment complete.'):'Extra contributions are voluntary.')):paid?(total<game.rent?'Rent missed.':'One household payment.'):game.default_split?'All four must agree to override the default split.':'No money moves until everyone agrees.'
+ const list=rows.map(p=>{
+  const id=p.player,ok=paid||f.signed.includes(id)
+  return '<div class="split contribution">'+face(id)+'<b>'+id+'</b><span>'+(paid?'Paid':f.kind==='pledge'?'Base':fallback?(ok?'Top-up':'Default'):ok?'Agreed':'Pending')+'</span><strong>$'+amount(id)+'</strong></div>'
+ }).join('')
+ const banked=paid?rows.filter(p=>f[p.player].goal).map(p=>{const c=game.cards[f[p.player].goal];return '<div class="banked">'+p.player+' banked '+esc(c.name)+' · +'+c.vp+' ★</div>'}).join(''):''
+ return '<small>Shared rent · Month '+s.month+'</small><h2>'+title+' · $'+total+' / $'+game.rent+'</h2><p>'+caption+'</p><progress max="'+game.rent+'" value="'+total+'"></progress>'+list+banked+trades.map(t=>'<div class="note">'+t.source+' → '+t.target+' · '+(t.asset==='cash'?'$'+t.amount:esc(game.cards[t.asset].name))+'</div>').join('')
+}
+function cost(c){return c.cost===0?'Free':c.cost?c.cost+' ⌛︎':'$'+c.price}
+function decks(s){
+ for(const d of ['furnishings','opportunities']){
+  const pile=$(d),count=s.decks[d],discard=s.discards[d]
+  const once=game.table?.once&&d==='opportunities'
+  pile.classList.toggle('empty',!count)
+  $(d+'Count').textContent=count+' left'+(once?' · No refill':discard?' · '+discard+' out':'')
+  pile.title=once?'Opportunities never return to the deck':count?'Cards remaining: '+count:discard?'Reshuffles on draw':'Empty'
+ }
+}
+function drawCard(k,entry,anchors){
+ const d=game.cards[k].goal.op?'opportunities':'furnishings'
+ const start=anchors[d],end=entry.rect,node=entry.node
+ const wrap=document.createElement('div'),back=$(d).cloneNode(true),front=node.cloneNode(true)
+ back.removeAttribute('id');back.classList.remove('empty')
+ wrap.className='pickup flying'
+ Object.assign(wrap.style,{left:start.left+'px',top:start.top+'px',width:end.width+'px',height:end.height+'px'})
+ wrap.append(back,front);document.body.append(wrap);node.style.visibility='hidden'
+ const dx=end.left-start.left,dy=end.top-start.top
+ const motion=wrap.animate([{transform:'scale(.75)'},{transform:'translate(-20px,-55px) rotate(-9deg) scale(1.1)',offset:.23},
+  {transform:'translate('+dx*.48+'px,'+(dy*.45-58)+'px) rotateY(180deg) scale(1.5)',offset:.62},
+  {transform:'translate('+dx+'px,'+dy+'px) rotateY(180deg)'}],
+  {duration:Math.min(1100,+$('speed').value*.84),easing:'ease-in-out',fill:'both'})
+ motion.onfinish=()=>{wrap.remove();node.style.visibility=''}
+}
+function coins(from,to,count,anchors,delay=0){
+ if(!count)return
+ const start=anchors[from],end=box(to),speed=+$('speed').value
+ const duration=Math.min(850,speed*.38),spacing=Math.min(55,speed*.14/count)
+ const name=id=>id==='bank'?'Bank':id==='pot'?'Rent':id.replace('cash','')
+ const color=colors[name(from)]||colors[name(to)]||'#ffce69'
+ for(let i=0;i<(game.table?1:count);i++){
+  const coin=$('bank').cloneNode(true)
+  coin.removeAttribute('id');coin.classList.add('flying')
+  if(game.table){coin.classList.add('bundle');coin.textContent='$'+count}
+  Object.assign(coin.style,{left:start.left+'px',top:start.top+'px',outline:'3px solid '+color})
+  document.body.append(coin)
+  const x=end.left-start.left,y=end.top-start.top
+  const a=coin.animate([{transform:'scale(.85)'},{transform:'translate('+x*.5+'px,'+(y*.5-46)+'px) rotateY(360deg) scale(1.22)',offset:.5},{transform:'translate('+x+'px,'+y+'px) rotateY(720deg)'}],{duration,delay:delay+i*spacing,fill:'both',easing:'ease-in-out'})
+  a.onfinish=()=>coin.remove()
+ }
+ if(game.table&&to==='pot')return
+ const label=document.createElement('b')
+ label.className='payment flying';label.textContent=name(from)+' → '+name(to)+'  $'+count
+ const anchor=game.table&&from==='bank'?end:start
+ const offset=game.table?.ask_first&&to==='bank'&&delay?70:32
+ Object.assign(label.style,{left:Math.max(6,Math.min(innerWidth-145,anchor.left-25))+'px',top:anchor.top+offset+'px',borderColor:color})
+ document.body.append(label)
+ label.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0}],{duration:Math.min(1450,speed*.8),delay,fill:'backwards'}).onfinish=()=>label.remove()
+}
+function move(old,s,prev,anchors){
+ const now=locations()
+ for(const [k,entry] of Object.entries(now)){
+  const before=old[k]
+  if(!before)drawCard(k,entry,anchors)
+  else if(before.zone!==entry.zone)fly(before.node,before.rect,entry.rect,0,entry.node)
+ }
+ settleCards(old,now,s,prev)
+ for(const [from,to,count,delay] of payments(s,prev))coins(from,to,count,anchors,delay)
+ s.players.forEach((p,i)=>{
+ const q=prev.players[i],time='time'+p.player
+ if(game.table)return slideToken(time,q,p)
+ for(let j=0;j<q.actions-p.actions;j++)fly($('clock'),anchors[time],box('clock'),j*90)
+ for(let j=0;j<p.actions-q.actions;j++)fly($('clock'),anchors.clock,box(time),j*90)
+ })
+}
+function payments(s,prev){
+ const result=[]
+ const send=(from,to,count,delay=0)=>{if(count)result.push([from,to,count,delay])}
+ const rent=s.kind==='RENT_SETTLED',shared=rent&&game.rent
+ const trades=shared?s.facts[s.players[0].player].agreement.trades:s.kind==='TRADE_COMMITTED'?[s.facts.offer.terms[1]]:[]
+ for(const t of trades)if(t.kind==='cash'||t.asset==='cash')send('cash'+t.source,'cash'+t.target,t.value||t.amount)
+ const key=s.facts.key
+ const space=s.facts.intent?.payment||0
+ const fee=space||(!game.table&&key?.fee)||0
+ const payee=space?s.facts.intent.approvals[0]:key?.owner
+ if(fee)send('cash'+s.actor,'cash'+payee,fee,space?0:250)
+ let total=0
+ s.players.forEach((p,i)=>{
+ const q=prev.players[i],id='cash'+p.player
+ if(rent){
+ const row=s.facts[p.player]
+ send('bank',id,row.income)
+ send(id,shared?'pot':'bank',row.paid,game.table?i*65:0)
+ total+=row.paid
+ }else if(!s.deal){
+ const delta=p.cash-q.cash+fee*((p.player===s.actor?1:0)-(p.player===payee?1:0))
+ if(delta>0)send('bank',id,delta)
+ if(delta<0)send(id,'bank',-delta,space?180:0)
+ }
+ })
+ if(shared&&!game.table)send('pot','bank',total,Math.min(1050,+$('speed').value*.47))
+ return result
+}
+function bargainingLine(s){
+ const f=s.facts,[item,money]=f.offer.terms,price='$'+money.value
+ const name=game.cards[item.value].name.toLowerCase(),buyer=item.target,seller=item.source
+ const e=f.evaluation,short=e&&e.projected<e.rent,choose=lines=>lines[(s.seq+game.seed)%lines.length]
+ if(s.kind==='OFFER_CREATED'){
+   if(e.components?.['deny ready rival goal'])return buyer+', you can already score this one. I want '+price+' for '+name+'.'
+   if(e.cash<e.rent)return buyer+', I’m $'+(e.rent-e.cash)+' below my rent buffer. Want the '+name+' for '+price+'?'
+   return choose([buyer+', how about '+price+' for my '+name+'?',buyer+', I could part with the '+name+' for '+price+'. Interested?',buyer+', got a '+name+' here. '+price+' and it’s yours.'])
+ }
+ if(s.kind==='COUNTEROFFER_CREATED'){
+   const old='$'+Math.abs(e.cash-e.projected)
+  if(s.actor===seller)return 'Can’t do '+old+'. Meet me at '+price+'?'
+   if(short)return old+' cuts into my rent. How about '+price+'?'
+   return choose(['I like it, but '+old+' is steep. Would you take '+price+'?',seller+', I can do '+price+' for the '+name+'. Deal?','Make it '+price+' and I’m in.'])
+ }
+ if(s.kind==='OFFER_ACCEPTED')return s.actor===seller?'All right, '+price+' it is. The '+name+' is yours.':choose(['Deal. I’ll take it for '+price+'.','Sold! I’ve got '+price+' for you.'])
+ if(s.kind==='OFFER_REJECTED'){
+   if(s.actor===seller&&e.components?.['future goal']>0)return 'At '+price+' I’d rather keep the '+name+' for points.'
+   if(game.cards[item.value].op==='contract'&&s.actor!==seller&&!short)return 'That job isn’t worth '+price+' to me. I’ll pass.'
+   if(s.actor===seller)return 'For '+price+'? I’d rather keep the '+name+'.'
+   if(short)return 'That leaves me $'+(e.rent-e.projected)+' below my rent buffer. I’ll pass.'
+   if(game.cards[item.value].goal.op)return 'I can’t make that card work for '+price+'. I’ll pass.'
+   if(!e.item_value)return 'I’ve got other plans for that cash. Pass.'
+   return choose(['I’d rather spend that on my next furnishing.','Sorry, '+seller+'. I can’t justify '+price+' for that.','No thanks. I’m keeping the '+price+'.'])
+ }
+ const arrival=s.arrivals?.includes(item.value)?' This card can’t score this month.':''
+ return s.kind==='TRADE_COMMITTED'?buyer+' paid '+seller+' '+price+' for the '+name+'.'+arrival:'Trade cancelled.'
+}
+function pitch(s){
+ const f=s.facts,c=game.cards[f.card]
+ if(!s.recipients?.length||!c?.effect.amount_each)return f.line
+ const who=s.recipients.map(p=>p===s.actor?'me':p===f.helper?'you':p)
+ return f.helper+', put one action into the '+c.name.toLowerCase()+'? $'+c.effect.amount_each+' each for '+who.join(' and ')+'.'
+}
+function line(s){
+ if(s.kind==='TOKEN_TALK')return pitch(s)
+ if(s.kind==='RENT_TALK')return s.facts.line
+ if(s.deal)return bargainingLine(s)
+ if(s.kind==='RENT_SETTLED'){
+  if(s.winner&&game.target&&s.month<game.months)return s.winner+' reached '+game.target+' points and wins early!'
+  if(s.winner)return 'Lease complete! '+s.winner+' wins.'
+  if(s.status==='evicted')return 'The household has lost the lease.'
+  return Object.values(s.facts).some(v=>v.short||v.household_short)?'Rent fell short. Strike '+s.strikes+'.':'Month '+s.month+' paid up. We’re still here!'
+ }
+ const f=s.facts
+ const roomTalk=(f.room_talk||[]).join(' ')
+ if(f.intent?.reclaim)return (roomTalk+' I’m taking back my '+game.cards[f.intent.reclaim].name+' to make room for '+f.item+'.').trim()
+ if(f.intent?.returns?.length){
+  const removed=f.intent.returns.map(k=>game.cards[k].name).join(' and ')
+  const move=({challenge:'I’m challenging for the ',controller:'I’m using my control of the ',agreed:'I’m rearranging the '})[f.intent.mode]||'I’m changing the '
+  return (roomTalk+' '+move+game.rooms[f.room].name+'. Out goes '+removed+', in goes '+f.item+'.').trim()
+ }
+ if(game.table&&f.action==='Event'&&game.cards[f.card]?.op==='work_bonus')return 'I got us '+f.item.toLowerCase()+'. '+ruleText(f.card)
+ if(game.table&&f.action==='Event'&&game.cards[f.card]?.op==='discount')return 'Sale’s on! '+ruleText(f.card)
+ if(game.table&&f.action==='Event'&&game.cards[f.card]?.op==='income'){const who=f.intent.targets.map(p=>p===s.actor?'me':p);return f.item+'! '+(who.length===2?'$'+game.cards[f.card].effect.amount_each+' each for '+who.join(' and ')+'.':ruleText(f.card))}
+ if(game.combo&&f.action==='Event'&&game.cards[f.card]?.cost===0)return (f.room_talk?.join(' ')||'I’m playing '+f.item+'.')+' That took no action tokens.'
+ if(f.room_talk?.length)return f.room_talk.join(' ')+(game.jobs&&f.action==='Work'&&!f.key?' I’ll take regular work for $'+(f.after-f.before)+'.':'')
+ if(f.action==='End')return 'I’m out of tokens. You’re up.'
+ if(f.action==='Play')return 'I’m putting the '+f.item.toLowerCase()+' in the '+game.rooms[f.room].name.toLowerCase()+'.'
+ if(f.action==='Draw')return ['I’ll draw a card. Let’s see what I get.','New card for me, please.','I’ll try my luck with the deck.'][s.seq%3]
+ if(f.action==='Work'){
+  const pay='$'+(f.after-f.before)
+  return f.reason==='Cover rent'?'Rent’s coming up. Taking a shift for '+pay+'.':['Off to work. That’s '+pay+' for me.','I’ll take the '+pay+' shift.','Working today. Another '+pay+' in the bank.'][s.seq%3]
+ }
+ if(f.action==='Event')return 'I’m playing '+f.item+'.'
+ return 'Move-in day. Four housemates, one lease.'
+}
+function chat(){
+ const log=$('messages')
+ log.innerHTML=steps.slice(0,index+1).map(s=>{
+  const words=esc(line(s))
+  if(s.kind==='GAME_INITIALIZED')return '<div class="sys">◆ &nbsp;'+words+'</div>'+s.players.map(p=>'<div class="msg" style="--c:'+colors[p.player]+'">'+face(p.player)+'<div><strong>'+p.player+'</strong><p>'+esc(({P1:'I’ll take the ',P2:'Bags the ',P3:'I’m in the ',P4:'Got the '})[p.player]+game.rooms[p.bedroom].name.toLowerCase()+'.')+'</p></div></div>').join('')
+  if(!s.actor||['sealed','reveal'].includes(s.facts.kind))return '<div class="sys">◆ &nbsp;'+words+'</div>'
+  return '<div class="msg" style="--c:'+colors[s.actor]+'">'+face(s.actor)+'<div><strong>'+s.actor+'</strong><small>M'+s.month+' · R'+s.round+'</small><p>'+words+'</p></div></div>'
+ }).join('')
+ log.scrollTop=log.scrollHeight
+}
+function tile(id,s){
+ return '<div class="tile">'+room(id,s)+'<div class="reverse" aria-hidden="true"><span>MR</span></div></div>'
+}
+function dealTiles(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const board=box('board')
+ document.querySelectorAll('.tile').forEach((el,i)=>{
+  const r=el.getBoundingClientRect(),x=board.left+board.width/2-r.left-r.width/2,y=board.top+board.height/2-r.top-r.height/2
+  const back='rotateY(180deg)'
+  el.animate([
+   {transform:'translate('+x+'px,'+y+'px) translateZ(55px) rotate('+((i-4)*3)+'deg) '+back,offset:0},
+   {transform:back,offset:.21},
+   {transform:back,offset:.69},
+   {transform:'translateZ(32px) rotateY(90deg)',offset:.84},
+   {transform:'rotateY(0deg)',offset:1}
+  ],{delay:i*118,duration:1620,easing:'linear',fill:'backwards'})
+ })
+}
+function show(n,animate=false){
+ const prev=steps[index],anchors={},old=locations()
+ document.querySelectorAll('.flying').forEach(el=>el.remove())
+ if(animate)for(const id of ['furnishings','opportunities','pot','bank','clock',...prev.players.flatMap(p=>['cash'+p.player,'time'+p.player])])anchors[id]=box(id)
+ index=Math.max(0,Math.min(n,steps.length-1))
+ const s=steps[index]
+ $('players').innerHTML=s.players.map(p=>player(p,s)).join('')
+ $('board').innerHTML=game.layout.map(k=>tile(k,s)).join('')
+ chat()
+ decks(s)
+ timeline(s)
+ $('invoice').textContent=game.rent?'Rent $'+game.rent:'Rent'
+ $('right').querySelector('aside').scrollTop=0
+ if(!index)dealTiles()
+ $('story').innerHTML=story(s)
+ $('event').textContent='At the table · Event '+s.seq
+ const sales=steps.slice(0,index+1).filter(x=>x.kind==='TRADE_COMMITTED').length
+ $('count').textContent=sales+(sales===1?' trade':' trades')
+ $('calendar').textContent='Month '+s.month+' / '+game.months+'   ·   Round '+s.round
+ lease(s)
+ $('strikes').textContent='Strikes '+s.strikes+' / '+game.limit
+ $('position').textContent=(index+1)+' / '+steps.length
+ $('seek').value=index;$('back').disabled=!index;$('next').disabled=index===steps.length-1
+ $('jump').value=steps.findIndex(x=>x.month===s.month)
+ $('deals').value=s.deal?steps.findIndex(x=>x.deal===s.deal):''
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)move(old,s,prev,anchors)
+ if(index===steps.length-1)stop()
+}
+function stop(){clearInterval(timer);timer=null;$('go').textContent=index===steps.length-1?'↻ Replay':'▶ Play'}
+function play(){if(timer)return stop();if(index===steps.length-1)show(0);$('go').textContent='Ⅱ Pause';timer=setInterval(()=>{if(!$('board').getAnimations({subtree:true}).length)show(index+1,true)},+$('speed').value)}
+function seek(n){stop();show(n,n===index+1);stop()}
+function replayLabel(){
+ if(houseEdition){
+  const styles={monopoly:'controller',leech:'leech',builder:'builder',cooperative:'planner',bank:'passive saver',withhold:'withholding',speculate:'speculation'}
+  const lineup=steps[0].players.map(({player:p})=>{
+   const style=game.planner?.profiles?.[p]?.name||game.planner?.opportunity_market?.seats[p]||game.tactics[p]||game.agents[p]||'cooperative'
+   return p+' '+(styles[style]||style)
+  })
+  return 'Table v'+game.table.edition+(game.planner?.profiles?' · Strategy lab':game.planner?.adaptive?.length?' · Adaptive bots '+game.planner.adaptive.join(', '):'')+' · Lease '+game.seed+' · '+game.target+' VP · '+lineup.join('   ')
+ }
+ return (game.firm?game.firm+' cannot counter · ':'')+(game.table?'Table · ':game.combo?'Combo · ':game.elegant?'Elegant · ':'')+(game.target?game.target+' VP · ':'')+'Lease '+game.seed+' · $'+game.rent+' rent '+Object.entries({...game.agents,...game.tactics}).map(([p,a])=>p+' '+a).join(' ')+(game.table?(game.table.haggle?' · haggle':''):(game.pricing?' · job pricing v2':''))+(game.risk_spare?' · risky votes':'')+(game.default_split?' · equal default':'')+(game.limit_extra!=null?' · pushback':'')
+}
+$('seed').textContent=replayLabel()
+$('seek').max=steps.length-1
+$('jump').innerHTML=steps.map((s,i)=>!i||steps[i-1].month!==s.month?'<option value="'+i+'">Month '+s.month+'</option>':'').join('')
+$('deals').innerHTML='<option value="" disabled>Jump to a deal</option>'+steps.map((s,i)=>{
+ if(s.kind!=='OFFER_CREATED')return ''
+ const turns=steps.filter(x=>x.deal===s.deal),last=turns.at(-1),sold=last.kind==='TRADE_COMMITTED'
+ return '<option value="'+i+'">'+(sold?'✓ ':'')+'M'+s.month+' · '+esc(game.cards[s.facts.offer.terms[0].value].name)+(turns.some(x=>x.kind==='COUNTEROFFER_CREATED')?' ↔':'')+' · '+(sold?'Sold':'Declined')+'</option>'
+}).join('')
+$('moments').innerHTML='<option value="">Jump to…</option>'+steps.map((s,i)=>{
+ let title=''
+ if(s.kind==='RENT_TALK'&&['proposal','equal'].includes(s.facts.kind))title='Rent meeting'
+ if(game.table&&s.kind==='RENT_SETTLED')title=s.players.some(p=>s.facts[p.player].goal)?'Rent · bank goals':'Pay rent'
+ if(s.kind==='RENT_TALK'&&s.facts.kind==='default')title='Default split'
+ if(s.kind==='RENT_TALK'&&s.facts.kind==='sealed')title='Secret vote'
+ if(s.facts.action==='Event')title=game.table?'Play · '+s.facts.item:'Play event'
+ if(s.kind==='TOKEN_TALK'&&s.actor!==s.facts.helper)title='Pool tokens'
+ if(s.facts.action==='Draw')title='Draw card'
+ if(s.facts.key?.fee)title='Rent a room perk'
+ if(game.jobs?.shifts[s.facts.key?.room])title=(s.facts.action==='Event'?'Contract · '+s.facts.item:'Shift · '+game.jobs.shifts[s.facts.key.room].name)+(s.facts.key.fee?' · $'+s.facts.key.fee+' fee':'')
+ if(game.combo&&s.facts.action==='Event'&&game.cards[s.facts.card]?.cost===0)title='Free play · '+s.facts.item
+ if(game.target&&s.winner&&s.month<game.months)title='Early victory · '+s.winner
+ if(s.facts.room_talk?.some(x=>x.includes('rent bluff')))title='Bluff fallout'
+ if(s.facts.intent?.mode==='challenge')title='Challenge control'
+ if(s.facts.intent?.mode==='controller')title='Use room control'
+ if(s.facts.intent?.reclaim)title='Reclaim and install'
+ if(s.facts.intent?.payment)title='Make space · $'+s.facts.intent.payment+' to '+s.facts.intent.approvals[0]
+ if(s.facts.kind==='reveal'&&s.facts.broken?.length)title='Broken promise'
+ if(s.facts.avoidable)title='Broken promise · avoidable strike'
+ if(s.kind==='RENT_SETTLED'&&s.facts[s.players[0].player].household_short)title=s.status==='evicted'?'Eviction':'Strike '+s.strikes
+ if(s.kind==='RENT_SETTLED'&&game.jobs&&s.players.some(p=>game.cards[s.facts[p.player].goal]?.op==='contract')&&!title)title='Job card scored'
+ if(s.kind==='OFFER_CREATED'&&game.cards[s.facts.offer.terms[0].value]?.op==='contract')title='Job negotiation'
+ if(s.kind==='TRADE_COMMITTED')title=game.cards[s.facts.offer.terms[0].value]?.op==='contract'?'Job card sold':'Pay for trade'
+ if(s.kind==='TRADE_COMMITTED'&&s.facts.phase==='rent')title='Trade at rent'
+ if(s.kind==='TRADE_COMMITTED'&&s.facts.active&&!s.facts.offer.participants.includes(s.facts.active))title='Off-turn trade'
+ return title?'<option value="'+i+'">M'+s.month+' · '+title+' · #'+s.seq+'</option>':''
+}).join('')
+$('moments').onchange=e=>{if(e.target.value){seek(+e.target.value-1);seek(index+1);e.target.value=''}}
+$('setup').onclick=()=>seek(0)
+$('go').onclick=play;$('next').onclick=()=>seek(index+1);$('back').onclick=()=>seek(index-1)
+$('seek').oninput=e=>seek(+e.target.value);$('jump').onchange=$('deals').onchange=e=>seek(+e.target.value)
+$('speed').onchange=()=>{if(timer){stop();play()}}
+function ruleText(k){
+ const id=k.slice(0,3),cfg=game.powers
+ const job=game.jobs?.contracts[id]
+ const when=game.table?.once?' Set this card aside for the rest of the game.':''
+ if(houseEdition&&job)return 'Use the '+game.rooms[job.room].name+' key to earn $'+job.pay+'. Pay any agreed fee from the proceeds.'+when
+ if(job)return 'Use the '+game.rooms[job.room].name+' key for $'+job.pay+' instead of its usual shift. Pay any agreed fee from the proceeds. Or keep this card for its goal.'
+ const c=game.cards[k]
+ if(game.combo&&id==='O04')return 'Everyone earns $'+c.effect.amount+' extra per Work action for the rest of this month.'
+ if(game.combo&&['O07','O50'].includes(id))return 'Everyone saves up to $'+c.effect.amount+' on each installation for the rest of this month. Only one sale can be active.'
+ if(game.combo&&['O18','O36'].includes(id))return 'Choose two '+(c.effect.recipient==='selected_others'?'other housemates':'housemates (you can be one)')+'. Each gets $'+c.effect.amount_each+' from the bank.'+when
+ if(game.table&&c?.slots)return c.category+' · Spend one action to install in '+(c.rooms[0]==='R01'?'a bedroom':c.rooms.map(id=>game.rooms[id].name).join(' or '))+'. Scores while installed.'+(game.table.secondhand?' If sold, pack it into the buyer’s hand. They must install it to score.':'')
+ if(game.elegant&&c?.slots)return c.category+' · Printed points only. Fits in '+c.rooms.map(room=>game.rooms[room].name).join(', ')+'.'
+ return cfg?.decor[id]?'+1 ★ while installed if '+cfg.decor[id][0].toLowerCase()+cfg.decor[id].slice(1):cfg?.utility[id]?.text
+}
+function catalog(title,items){
+ return '<h3>'+title+'</h3><div class="catalog">'+items.map(([label,name,text])=>'<article><small>'+esc(label)+'</small><br><b>'+esc(name)+'</b><p>'+esc(text)+'</p></article>').join('')+'</div>'
+}
+function houseGuide(){
+ const jobs=game.jobs,slots=game.table.shared_slots
+ const sharing=game.table.room_income?'A shift pays $'+game.wage+' plus $1 per occupied slot. With permission, guests can split any shift or contract payout with the key holder in whole dollars.':'Guests need permission and can agree to pay $0–$'+jobs.max_fee+' from the proceeds.'
+ const shift=game.table.room_income?'a shift':'a $'+game.elegant.shared_shift+' shift'
+ const rescue=game.table.open_rescue?'any whole amount from $0 up to the gap using spare cash':'$0 or $1'
+ const consent=game.table.ask_first?' You can pay a housemate to take their item back. Settle the payment and the replacement together.':''
+ const market=game.table.secondhand?' Selling installed furniture packs it into the buyer’s hand. Take back the seller’s marker. The buyer pays the usual cost and spends an action to install it.':''
+ const challenge=game.table.challenge_key?'In a full shared room, pay $'+game.challenge+' extra to replace one piece belonging to the rival who controls the key. Your item must fit in its place.':'When one rival fills a shared room, you may pay $'+game.challenge+' extra to replace one of their pieces without permission.'
+ const cards=Object.entries(game.cards).filter(([k,c])=>c.goal.op&&k.endsWith('#1'))
+ const shared=slots?'Each shared room has '+slots+' slots. ':''
+ const arrivals=game.table.rent_hand?' At rent, keep incoming Opportunities face down. They can score from next month.':''
+ const timing=game.table.once?' Set each Opportunity aside once it pays out. Leave month-long effects face up until rent, then set them aside too. Never refill the Opportunity deck.':''
+ $('detail').innerHTML='<h2>Mental Rental · House guide</h2>'+
+ '<p>Reach '+game.target+' VP after paid rent and banking goals, or lead after month '+game.months+'. The highest score wins. At '+game.limit+' strikes everyone loses.</p>'+
+ '<h3>Two turns a month</h3><p>Use a token to work for $'+game.wage+', draw a card or install furniture. Opportunities cost the hourglasses shown. Play free effects before your paid action. You can ask for help with a two-token play.'+timing+'</p>'+
+ '<h3>Trade any time between actions</h3><p>Make an offer to anyone, even during rent talks. Everyone involved must agree.'+market+arrivals+'</p>'+
+ '<h3>Furnish the house</h3><p>'+shared+'Only installed furniture scores. For a bedroom, ask the residents. Return one of your pieces if you need a marker. To make space, ask the owners whose pieces you need to return.'+consent+' '+challenge+'</p>'+
+ '<h3>Who gets the key?</h3><p>Most occupied slots wins the key. Ties lock it. Spend it once per month for '+shift+' or the matching contract. '+sharing+' A used key stays spent if control changes.</p>'+
+ '<h3>One rent bill · $'+game.rent+'</h3><p>Agree on shares or pay up to $'+game.rent/4+' each. If there’s a gap, make promises and secretly choose '+rescue+'. Reveal together and collect only what is needed, starting with the first player. A miss costs a strike. After full payment, each player may bank one eligible goal for permanent VP.</p>'+
+ catalog('Play now or bank later',cards.map(([k,c])=>[k.slice(0,3)+' · '+cost(c)+' · '+c.vp+' ★',c.name,ruleText(k)+' '+game.goal_titles[k.slice(0,3)]+'. '+goalText(c.goal)]))
+ $('inspect').showModal()
+}
+function elegantGuide(){
+ const jobs=game.jobs
+ $('detail').innerHTML='<h2>'+(game.table?'Mental Rental':game.combo?'Combo':'Elegant')+' · House guide</h2>'+(game.target?'<p>Reach '+game.target+' points after paid rent and banking goals, or lead at month 12. Eviction takes priority.</p>':'')+(game.market?'<p>Anyone can trade, including during someone else’s turn or rent talks. The buyer and seller must agree.</p>':'')+(game.combo?'<p>Play free cards before your paid action. You keep the turn, but each key still works only once per month. A sale or work bonus lasts through this month.</p>':'')+'<p>Two action tokens per player each month. Work for $'+game.wage+', draw a card or play a card. You can trade between actions and pool tokens for Opportunities.</p>'+
+ '<h3>Control a shared room</h3><p>Whoever occupies the most slots controls the key. A tie locks it. Each room can host one $'+game.elegant.shared_shift+' shift or matching contract each month. Guests need permission and can agree to pay $0–$'+jobs.max_fee+' from the proceeds.</p>'+
+ '<h3>Furnish the house</h3><p>Installed pieces score their printed points. At the ownership limit, return one as you place another. A full shared room occupied by just one rival can be challenged for an extra $'+game.challenge+'.</p>'+
+ '<h3>Pay rent together</h3><p>Agree a split or pay up to $'+game.rent/4+' each. If there’s a gap, make promises and secretly choose whether to pitch in. On a paid month each player can bank one eligible goal. A miss costs a strike. At '+game.limit+' strikes everyone loses.</p>'+
+ (game.table?catalog('Play now or bank later',Object.entries(game.cards).filter(([k,c])=>c.goal.op&&k.endsWith('#1')).map(([k,c])=>[k.slice(0,3)+' · '+cost(c)+' · '+c.vp+' ★',c.name,ruleText(k)+' '+game.goal_titles[k.slice(0,3)]+'. '+goalText(c.goal)])):
+ catalog('Job contracts',Object.entries(jobs.contracts).map(([id,x])=>[id,x.name,ruleText(id)])))
+ $('inspect').showModal()
+}
+if(game.powers||game.elegant&&game.jobs)$('guide').hidden=false
+$('guide').onclick=()=>{
+ stop()
+ if(houseEdition)return houseGuide()
+ if(game.elegant)return elegantGuide()
+ const cfg=game.powers
+ const entries=group=>Object.keys(group).map(id=>{
+ const k=id+'#1',c=game.cards[k]
+ return [id+' · $'+c.price+' · '+c.slots+' slot'+(c.slots===1?'':'s')+' · '+c.vp+' ★',c.name,ruleText(k)]
+ })
+ $('detail').innerHTML='<h2>House guide</h2><p>Most occupied slots wins the key. Ties lock it. Use one key per action, once per room per month. '+(game.jobs?'Regular work pays $'+game.wage+'. For a side hustle or contract, agree on $0–$'+game.jobs.max_fee+' with the controller. A shift with a draw needs a card available. Other guest uses cost $1.':'Guests pay $1 with permission.')+' A bedroom sharing an edge with the room earns its resident $1 on use.</p>'+
+ catalog('9 room powers',Object.entries(cfg.rooms).map(([id,x])=>[game.rooms[id].name,x.name,x.text]))+
+ (game.jobs?catalog('Job contracts',Object.entries(game.jobs.contracts).map(([id,x])=>[id,x.name,ruleText(id)])):'')+
+ catalog('20 utilities · one each',entries(cfg.utility))+catalog('25 décor designs · two each',entries(cfg.decor))
+ $('inspect').showModal()
+}
+$('close').onclick=()=>$('inspect').close()
+document.addEventListener('click',e=>{
+ const owner=e.target.closest('[data-player]')?.dataset.player
+ if(owner)return inspectBank(owner)
+ const k=e.target.closest('[data-inspect]')?.dataset.inspect
+ if(!k)return
+ stop()
+ const c=game.cards[k],g=c.goal
+ $('detail').innerHTML='<small>'+esc(k)+'</small>'+art(k.slice(0,3))+'<h2>'+esc(c.name)+'</h2><p>Cost '+cost(c)+' · '+c.vp+' points'+(c.slots?' · '+c.slots+' slot'+(c.slots===1?'':'s'):'')+'</p><p>'+esc(ruleText(k)||c.op.replaceAll('_',' '))+'</p>'+(g.op?(game.table?'<b>Or bank after paid rent</b><p>':'<b>Goal</b><p>')+esc(game.table?game.goal_titles[k.slice(0,3)]+'. '+goalText(g):Object.entries(g).map(([key,v])=>(key==='op'?'':key+' ')+(game.rooms[v]?.name||v)).join(' · ').replaceAll('_',' '))+'</p>':'')
+ if(steps[index].arrivals?.includes(k)){
+  $('detail').innerHTML+='<p><b>Face down.</b> Received during rent. This card cannot score this month.</p>'
+ }
+ if(game.powers?.decor[k.slice(0,3)]){
+ const item=steps[index].items.find(i=>i.key===k)
+ if(item)$('detail').innerHTML+='<b>'+ (item.bonus?'Active · +1 ★':'Inactive · 0 ★')+'</b>'
+ }
+ if(c.decor){
+ const rule={Shared:'another player has a piece here',Pair:'you have another piece here',Neighbour:'you own a piece one tile away across an edge',Control:'you control this room',Full:'all slots are occupied'}
+ $('detail').innerHTML+='<p><b>'+esc(c.decor)+'</b> · +1 point while installed if '+rule[c.decor]+'.</p>'
+ }
+ if(!$('inspect').open)$('inspect').showModal()
+})
+document.addEventListener('keydown',e=>{
+ if($('inspect').open||['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.code==='Space'){e.preventDefault();play()}
+ if(e.key==='ArrowRight')seek(index+1)
+ if(e.key==='ArrowLeft')seek(index-1)
+})
+const requested=Number(location.hash.slice(1))
+const start=steps.findIndex(s=>s.seq===requested||s.votes?.includes(requested))
+show(Math.max(0,start))
+</script></html>

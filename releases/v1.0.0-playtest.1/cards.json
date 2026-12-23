@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "F01#1",
+    "kind": "furnishing",
+    "name": "Monstera",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fresh",
+    "needs": "Focus",
+    "text": "Take $3, or give the other visitor a Fresh furnishing from your hand for 1 VP and $3.",
+    "support": "$3"
+  },
+  {
+    "id": "F01#2",
+    "kind": "furnishing",
+    "name": "Propagation jars",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fresh",
+    "needs": "Focus",
+    "text": "Draw one furnishing. If its main symbol is already in your bedroom, reveal it for 1 VP.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F02#1",
+    "kind": "furnishing",
+    "name": "Reading lamp",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home"
+    ],
+    "supplies": "Focus",
+    "needs": "Coffee",
+    "text": "Draw two and keep one. The other visitor may buy the spare from you for $1. Discard it if unsold.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F02#2",
+    "kind": "furnishing",
+    "name": "Study timer",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home"
+    ],
+    "supplies": "Focus",
+    "needs": "Coffee",
+    "text": "Take $2. If you’re alone in a shared room, also score 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F03#1",
+    "kind": "furnishing",
+    "name": "Art print",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Focus",
+    "text": "Score 1 VP. If the other visitor has Fun in their bedroom, they may pay you $2 to score 1 VP too.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F03#2",
+    "kind": "furnishing",
+    "name": "Portrait easel",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Focus",
+    "text": "Take $4, or give the other visitor $2 from your pocket to score 2 VP.",
+    "support": "$4"
+  },
+  {
+    "id": "F04#1",
+    "kind": "furnishing",
+    "name": "Woven rug",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fresh",
+    "needs": "Fun",
+    "text": "Take $1 per occupied slot in your bedroom. If you have company, also score 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F04#2",
+    "kind": "furnishing",
+    "name": "Dance mat",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fresh",
+    "needs": "Fun",
+    "text": "Score 1 VP. If you and the other visitor have the same number of occupied bedroom slots, you both draw one.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F05#1",
+    "kind": "furnishing",
+    "name": "Vintage dresser",
+    "slots": 2,
+    "price": 5,
+    "places": [
+      "home"
+    ],
+    "supplies": "Focus",
+    "needs": "Gear",
+    "text": "Score 1 VP. You may exchange a furnishing from your hand for the top discard if it’s a furnishing.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F06#1",
+    "kind": "furnishing",
+    "name": "PC",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "home"
+    ],
+    "supplies": "Fun",
+    "needs": "Coffee",
+    "text": "Take $5, or spend $1 to score 1 VP and draw a furnishing.",
+    "support": "$5"
+  },
+  {
+    "id": "F07#1",
+    "kind": "furnishing",
+    "name": "Bookshelf",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Focus",
+    "needs": "Fresh",
+    "text": "Draw one. You and the other visitor may swap a furnishing from each hand to score 1 VP apiece.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F09#1",
+    "kind": "furnishing",
+    "name": "Writing desk",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home"
+    ],
+    "supplies": "Gear",
+    "needs": "Focus",
+    "text": "Score 1 VP. Take $3 extra if a second piece here supplies Coffee.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F10#1",
+    "kind": "furnishing",
+    "name": "Bedside safe",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home"
+    ],
+    "supplies": "Gear",
+    "needs": "Focus",
+    "text": "Take $4, or pay the bank $4 to score 2 VP.",
+    "support": "$4"
+  },
+  {
+    "id": "F11#1",
+    "kind": "furnishing",
+    "name": "Herb pots",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Fresh",
+    "needs": "Coffee",
+    "text": "Score 1 VP. If you have company, split $3 from the bank however you like between you.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F11#2",
+    "kind": "furnishing",
+    "name": "Brunch cart",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Fresh",
+    "needs": "Coffee",
+    "text": "Take $2. The other visitor may buy brunch from you for $1 to earn you both 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F12#1",
+    "kind": "furnishing",
+    "name": "Copper pans",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Fun with company",
+    "support": ""
+  },
+  {
+    "id": "F12#2",
+    "kind": "furnishing",
+    "name": "Burr grinder",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Coffee when alone",
+    "support": ""
+  },
+  {
+    "id": "F13#1",
+    "kind": "furnishing",
+    "name": "Tile mural",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Score 1 VP. If the piece you used as a supply fills two slots, also draw one.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F13#2",
+    "kind": "furnishing",
+    "name": "Magnetic spice rack",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $2 per different main symbol in this room.",
+    "support": "$2"
+  },
+  {
+    "id": "F14#1",
+    "kind": "furnishing",
+    "name": "Breakfast bar",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Coffee",
+    "needs": "",
+    "text": "Focus when alone",
+    "support": ""
+  },
+  {
+    "id": "F14#2",
+    "kind": "furnishing",
+    "name": "Espresso bar",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Coffee",
+    "needs": "",
+    "text": "Fun with company",
+    "support": ""
+  },
+  {
+    "id": "F15#1",
+    "kind": "furnishing",
+    "name": "Oak table",
+    "slots": 2,
+    "price": 5,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Focus",
+    "needs": "Fun",
+    "text": "Score 1 VP. If the other visitor buys a two-slot furnishing from you at an agreed price, you both get $2.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F16#1",
+    "kind": "furnishing",
+    "name": "Meal prep station",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Gear when full",
+    "support": ""
+  },
+  {
+    "id": "F17#1",
+    "kind": "furnishing",
+    "name": "Coffee maker",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Coffee",
+    "needs": "Fresh",
+    "text": "Alone, take $4. With company, the other visitor picks $4 or 1 VP. You get what’s left.",
+    "support": "$4"
+  },
+  {
+    "id": "F18#1",
+    "kind": "furnishing",
+    "name": "Pantry",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Coffee",
+    "needs": "",
+    "text": "Fresh when full",
+    "support": ""
+  },
+  {
+    "id": "F19#1",
+    "kind": "furnishing",
+    "name": "Recipe file",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R05"
+    ],
+    "supplies": "Focus",
+    "needs": "Fresh",
+    "text": "Score 1 VP. Reveal a furnishing from your hand that fits an empty space here to draw one.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F20#1",
+    "kind": "furnishing",
+    "name": "Freezer",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R05"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Coffee with company",
+    "support": ""
+  },
+  {
+    "id": "F21#1",
+    "kind": "furnishing",
+    "name": "Framed poster",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $2, or discard a Fun furnishing from your hand for 1 VP and $2.",
+    "support": "$2"
+  },
+  {
+    "id": "F21#2",
+    "kind": "furnishing",
+    "name": "Ticket stub collection",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $3, or sell the other visitor a Fun furnishing at an agreed price for 1 VP on top.",
+    "support": "$3"
+  },
+  {
+    "id": "F22#1",
+    "kind": "furnishing",
+    "name": "Floor lamp",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Focus",
+    "needs": "Fun",
+    "text": "Score 1 VP. With company, each of you may discard one furnishing to draw one.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F22#2",
+    "kind": "furnishing",
+    "name": "Shadow theatre",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Focus",
+    "needs": "Fun",
+    "text": "Take $3. If a different piece here also supplies Focus, score 1 VP too.",
+    "support": "$3"
+  },
+  {
+    "id": "F23#1",
+    "kind": "furnishing",
+    "name": "Record wall",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Score 1 VP. With company, each of you earns $1 per Fun furnishing in your own bedroom.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F23#2",
+    "kind": "furnishing",
+    "name": "DJ decks",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $4, or discard a furnishing matching a symbol in the other visitor’s bedroom for 2 VP.",
+    "support": "$4"
+  },
+  {
+    "id": "F24#1",
+    "kind": "furnishing",
+    "name": "Plush sofa",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R06"
+    ],
+    "supplies": "Coffee",
+    "needs": "",
+    "text": "Fun when full",
+    "support": ""
+  },
+  {
+    "id": "F24#2",
+    "kind": "furnishing",
+    "name": "Window seat",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R06"
+    ],
+    "supplies": "Coffee",
+    "needs": "",
+    "text": "Fresh when alone",
+    "support": ""
+  },
+  {
+    "id": "F25#1",
+    "kind": "furnishing",
+    "name": "Wall tapestry",
+    "slots": 2,
+    "price": 5,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Focus",
+    "needs": "Fresh",
+    "text": "Score 1 VP. Take $3 more if your bedroom and the shared room together show at least three main symbols.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F27#1",
+    "kind": "furnishing",
+    "name": "Projector",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "",
+    "text": "Focus when alone",
+    "support": ""
+  },
+  {
+    "id": "F28#1",
+    "kind": "furnishing",
+    "name": "Games console",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "Focus",
+    "text": "Score 1 VP, or agree to pay $1 each to the bank for 2 VP each.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F29#1",
+    "kind": "furnishing",
+    "name": "Noticeboard",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R06"
+    ],
+    "supplies": "Focus",
+    "needs": "Gear",
+    "text": "Take $2, or sell a furnishing from your hand to any housemate at an agreed price and score 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F30#1",
+    "kind": "furnishing",
+    "name": "Sound system",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R06"
+    ],
+    "supplies": "Fun",
+    "needs": "",
+    "text": "Gear when full",
+    "support": ""
+  },
+  {
+    "id": "F31#1",
+    "kind": "furnishing",
+    "name": "Enamel sign",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $3, or discard a furnishing from your hand for its printed price plus $2.",
+    "support": "$3"
+  },
+  {
+    "id": "F31#2",
+    "kind": "furnishing",
+    "name": "Chalkboard sign",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Fun",
+    "needs": "Gear",
+    "text": "Take $2. Name a symbol, then reveal and keep the top furnishing. A correct guess earns 1 VP.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F32#1",
+    "kind": "furnishing",
+    "name": "Tool display",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Focus",
+    "text": "Take $2. The other visitor may pay you $2 for a draw and 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F32#2",
+    "kind": "furnishing",
+    "name": "Workbench",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Focus",
+    "text": "Take $3, or give the other visitor a furnishing whose main symbol powers one of their bedroom pieces for 2 VP.",
+    "support": "$3"
+  },
+  {
+    "id": "F33#1",
+    "kind": "furnishing",
+    "name": "Neon sign",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Fun",
+    "needs": "Coffee",
+    "text": "Take $2. Score 1 VP if your bedroom has more Fun symbols than each other bedroom.",
+    "support": "$2"
+  },
+  {
+    "id": "F33#2",
+    "kind": "furnishing",
+    "name": "Photo booth",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Fun",
+    "needs": "Coffee",
+    "text": "Take $3, or score 1 VP each if you and the other visitor have a matching bedroom symbol.",
+    "support": "$3"
+  },
+  {
+    "id": "F34#1",
+    "kind": "furnishing",
+    "name": "Vintage bike",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Fresh",
+    "text": "Score 1 VP. If you’re the first visitor, you may deliver a furnishing from hand to anyone for $3 from the bank.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F34#2",
+    "kind": "furnishing",
+    "name": "Cargo bike",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Fresh",
+    "text": "Take $4, or give the other visitor a two-slot furnishing from your hand for 1 VP and $2.",
+    "support": "$4"
+  },
+  {
+    "id": "F35#1",
+    "kind": "furnishing",
+    "name": "Surfboard rack",
+    "slots": 2,
+    "price": 5,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Fun",
+    "text": "Score 1 VP. If your bedroom has an empty slot, draw two, keep one and discard the other.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F36#1",
+    "kind": "furnishing",
+    "name": "Power tools",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Focus when alone",
+    "support": ""
+  },
+  {
+    "id": "F38#1",
+    "kind": "furnishing",
+    "name": "Storage rack",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "Focus",
+    "text": "Take $2, or buy a furnishing from the other visitor at an agreed price and score 1 VP.",
+    "support": "$2"
+  },
+  {
+    "id": "F39#1",
+    "kind": "furnishing",
+    "name": "Bike stand",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R09"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Fresh with company",
+    "support": ""
+  },
+  {
+    "id": "F41#1",
+    "kind": "furnishing",
+    "name": "Orchid",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "Focus",
+    "text": "Score 1 VP. If this room has exactly one furnishing, take $2.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F41#2",
+    "kind": "furnishing",
+    "name": "Terrarium",
+    "slots": 1,
+    "price": 1,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "Focus",
+    "text": "Take $3. If your bedroom has three different main symbols, score 1 VP too.",
+    "support": "$3"
+  },
+  {
+    "id": "F42#1",
+    "kind": "furnishing",
+    "name": "Linen set",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "Gear",
+    "text": "Take $3, or discard a Fresh furnishing from your hand to score 1 VP and draw one.",
+    "support": "$3"
+  },
+  {
+    "id": "F42#2",
+    "kind": "furnishing",
+    "name": "Clothes hamper",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "Gear",
+    "text": "Take $2 per occupied slot here, or draw one and take $1.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F43#1",
+    "kind": "furnishing",
+    "name": "Round mirror",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Focus",
+    "needs": "Fresh",
+    "text": "Draw one furnishing. With company, score 1 VP per different symbol your bedrooms share.",
+    "support": "Draw 1"
+  },
+  {
+    "id": "F43#2",
+    "kind": "furnishing",
+    "name": "Vanity lights",
+    "slots": 1,
+    "price": 4,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Focus",
+    "needs": "Fresh",
+    "text": "Take $3, or reveal three different main symbols from your hand for 1 VP and a draw.",
+    "support": "$3"
+  },
+  {
+    "id": "F44#1",
+    "kind": "furnishing",
+    "name": "Washstand",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Focus with company",
+    "support": ""
+  },
+  {
+    "id": "F44#2",
+    "kind": "furnishing",
+    "name": "Potting sink",
+    "slots": 2,
+    "price": 3,
+    "places": [
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Gear when alone",
+    "support": ""
+  },
+  {
+    "id": "F45#1",
+    "kind": "furnishing",
+    "name": "Mosaic panel",
+    "slots": 2,
+    "price": 5,
+    "places": [
+      "home",
+      "R07",
+      "R08"
+    ],
+    "supplies": "Fun",
+    "needs": "Fresh",
+    "text": "Score 1 VP. If every slot here is filled and every piece shows a different main symbol, take $3.",
+    "support": "1 VP"
+  },
+  {
+    "id": "F47#1",
+    "kind": "furnishing",
+    "name": "Steam iron",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R08"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Focus when full",
+    "support": ""
+  },
+  {
+    "id": "F48#1",
+    "kind": "furnishing",
+    "name": "Drying rack",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R08"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Fun when alone",
+    "support": ""
+  },
+  {
+    "id": "F49#1",
+    "kind": "furnishing",
+    "name": "Bathroom cabinet",
+    "slots": 1,
+    "price": 2,
+    "places": [
+      "R07"
+    ],
+    "supplies": "Gear",
+    "needs": "",
+    "text": "Fresh when full",
+    "support": ""
+  },
+  {
+    "id": "F50#1",
+    "kind": "furnishing",
+    "name": "Barber chair",
+    "slots": 2,
+    "price": 2,
+    "places": [
+      "R07"
+    ],
+    "supplies": "Fresh",
+    "needs": "",
+    "text": "Fun when full",
+    "support": ""
+  },
+  {
+    "id": "O04#1",
+    "kind": "event",
+    "name": "Coffee break",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Coffee",
+    "text": "Split $6 between you. Whoever gets less money scores 2 VP. An even split gives you 1 VP each.",
+    "support": ""
+  },
+  {
+    "id": "O07#1",
+    "kind": "event",
+    "name": "Movie marathon",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Fun",
+    "text": "You get 2 VP and your guest draws one. If they buy the snacks for $2 from you, you both score 1 VP and draw one instead.",
+    "support": ""
+  },
+  {
+    "id": "O08#1",
+    "kind": "event",
+    "name": "Bathroom makeover",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Gear",
+    "text": "Remove a furnishing here for 2 VP, or leave the room intact for 1 VP each.",
+    "support": ""
+  },
+  {
+    "id": "O18#1",
+    "kind": "event",
+    "name": "Move-out clean",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Fresh",
+    "text": "Score 1 VP each. Each of you may sell a furnishing from hand to the bank for its printed price.",
+    "support": ""
+  },
+  {
+    "id": "O21#1",
+    "kind": "event",
+    "name": "Meal plan",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Focus",
+    "text": "Score 1 VP each. If you each reveal a different kitchen furnishing from hand, also take $3 each.",
+    "support": ""
+  },
+  {
+    "id": "O36#1",
+    "kind": "event",
+    "name": "House party",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Fun",
+    "text": "Score 1 VP each, or 2 VP each if this room is full.",
+    "support": ""
+  },
+  {
+    "id": "O39#1",
+    "kind": "event",
+    "name": "Flat-pack rescue",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Gear",
+    "text": "Each take $3 and 1 VP, or score 2 VP each if the other visitor gives you a two-slot furnishing.",
+    "support": ""
+  },
+  {
+    "id": "O50#1",
+    "kind": "event",
+    "name": "Freelance deadline",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Focus",
+    "text": "Take $6, or discard two furnishings from your hand for 2 VP and give the other visitor $3 from the bank.",
+    "support": ""
+  },
+  {
+    "id": "O18#2",
+    "kind": "event",
+    "name": "Clothes swap",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Fresh",
+    "text": "Score 1 VP, or exchange a furnishing with the other visitor to score 2 VP each.",
+    "support": ""
+  },
+  {
+    "id": "O36#2",
+    "kind": "event",
+    "name": "Noise complaint",
+    "slots": 0,
+    "price": 0,
+    "places": [],
+    "supplies": "",
+    "needs": "Fun",
+    "text": "Score 2 VP. Discard the Fun source you used unless the other visitor pays you $2.",
+    "support": ""
+  }
+]

@@ -1,0 +1,26 @@
+/* Faces sit over the table only during a move. Their final anchors stay in the layout. */
+.fly{opacity:0;position:fixed;z-index:12;display:grid;place-items:center;pointer-events:none;user-select:none;line-height:1.1;filter:drop-shadow(0 7px 5px #0c211d62)}
+.fly .pawn,.fly .ico{width:100%;height:100%}
+.fly .pawn{display:block}
+.fly.flitting{perspective:380px}
+.fly .turnover{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.fly .front,.fly .reverse{position:absolute;inset:0;box-shadow:0 2px #c49c65,0 3px #735036;border-radius:8px;backface-visibility:hidden;overflow:hidden}
+.fly .front{background:linear-gradient(125deg,#fffdf4,#f7edcd);color:#2a382d;border:1px solid #886538;display:flex;flex-direction:column;align-items:center;padding:4px 2px}
+.fly .front:before{position:absolute;inset:0 0 auto;height:5px;background:var(--sig,#e2775d);content:''}
+.fly .front.event{background:#ffd2ab}
+.fly .front .art{width:90%;height:0;flex:1;min-height:0}
+.fly .front b{font:750 11px/1.03 'Avenir Next',system-ui,sans-serif;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.fly .reverse{transform:rotateY(180deg);background:#276c64 repeating-linear-gradient(45deg,#ffde972c 0 1px,transparent 1px 5px);display:grid;place-items:center;border:2px solid #fff1d1;outline:1px solid #f4d7a8;outline-offset:-6px}
+.fly .reverse.event{background-color:#a44338}
+.fly .reverse svg{width:85%;height:84%;margin:0}
+.fly .sum{position:absolute;white-space:nowrap;bottom:-9px;left:50%;transform:translateX(-50%);background:#193631;color:#fff2d1;box-shadow:0 2px 3px #1f2e2770;padding:2px 6px;border-radius:6px;border:1.5px solid var(--p,#f2c772);font-size:14px;font-weight:800}
+.fly .sum b{color:var(--p,#f2c772)}
+.fly .tower{width:100%;height:100%;aspect-ratio:1}
+.fly.opening .front b{display:none}
+#discard{position:relative}
+#discard .fly.eventPack{position:absolute;inset:0;background:#5e3927;border-radius:8px;grid-template-rows:1fr auto;padding:4cqh 0 3.5cqh;filter:none;z-index:2}
+#discard .eventPack .stack{background:#a44338 repeating-linear-gradient(45deg,#ffde972c 0 1px,transparent 1px 5px);--depth:4px}
+#discard .fly.priorTop{position:absolute;inset:0;margin:auto;filter:none;z-index:auto}
+.fly.reveal{width:116px;height:144px;border-radius:11px;padding:8px;border:2px solid #ffe09b;background:#fffae9;color:#223a33;box-shadow:0 4px #b08d64,0 12px 30px #15353166;text-align:center;font-size:14px}
+.reveal .art{width:77px;height:76px}
+.reveal small{letter-spacing:1.4px;font-weight:700;font-size:10px;color:#92612a;text-transform:uppercase}

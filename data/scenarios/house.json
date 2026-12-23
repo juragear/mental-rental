@@ -1,0 +1,26 @@
+{
+  "id": "house-table-v3",
+  "edition": 3,
+  "secondhand": true,
+  "shared_slots": 3,
+  "job_cost": 0,
+  "haggle": true,
+  "changes": {
+    "wage": 8,
+    "shift": 10,
+    "contracts": {
+      "O08": 16,
+      "O21": 16,
+      "O39": 16
+    },
+    "rent": 32,
+    "start": 8,
+    "fund": {
+      "O18": 4,
+      "O36": 7
+    }
+  },
+  "challenge_key": true,
+  "rent_hand": true,
+  "once": true
+}

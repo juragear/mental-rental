@@ -1,0 +1,282 @@
+{
+  "id": "house-powers-v1",
+  "seats": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "policy": "rent-first-v1",
+  "furnishings": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F38",
+    "F39",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F47",
+    "F48",
+    "F49",
+    "F50"
+  ],
+  "opportunities": [
+    "O04",
+    "O07",
+    "O08",
+    "O18",
+    "O21",
+    "O36",
+    "O39",
+    "O50"
+  ],
+  "negotiation": {
+    "policy": "hand-sale-v1",
+    "attempts": 1,
+    "counters": 1,
+    "candidates": 24,
+    "terms": 6,
+    "participants": 4,
+    "threshold": 1,
+    "dollar": 10,
+    "shortfall": 15,
+    "vp": 16,
+    "goal": 9,
+    "slot": 2,
+    "alternative": 5,
+    "markup": 1,
+    "max_price": 5
+  },
+  "household": {
+    "rent": 24,
+    "event_tokens": {
+      "O04": 2,
+      "O07": 1,
+      "O08": 1,
+      "O18": 2,
+      "O21": 1,
+      "O36": 2,
+      "O39": 1,
+      "O50": 1
+    },
+    "default_split": true
+  },
+  "use_fallback": true,
+  "secret": {
+    "honour": false,
+    "cap": 1,
+    "policies": {
+      "cooperative": "keep",
+      "solo": "keep",
+      "minimum": "redundant",
+      "freeloader": "refuse",
+      "leech": "risk",
+      "builder": "save_for_item",
+      "hoarder": "keep",
+      "random": "coin"
+    }
+  },
+  "helper_order": "rotating-v1",
+  "territory": {
+    "keys": {
+      "R01": "Costly install",
+      "R02": "Early shift",
+      "R03": "Late shift",
+      "R04": "Low cash",
+      "R05": "Work",
+      "R06": "Event",
+      "R07": "Last action",
+      "R08": "Draw",
+      "R09": "Play"
+    },
+    "reward": 1,
+    "fee": 1,
+    "adjacent": 1,
+    "memory": 2,
+    "decor": {},
+    "raids": true
+  },
+  "powers": {
+    "decor": {
+      "F01": "Your bedroom borders the kitchen.",
+      "F02": "You have banked a goal.",
+      "F03": "You own a second copy in any room.",
+      "F04": "At least one slot here is still empty.",
+      "F05": "You have three or more installed items.",
+      "F11": "You own a piece in the laundry.",
+      "F12": "You have another item in this kitchen.",
+      "F13": "You own an item one edge away.",
+      "F14": "Two or more players have pieces here.",
+      "F15": "You control both kitchen and living room.",
+      "F21": "At least three players have pieces here.",
+      "F22": "Your bedroom borders this room.",
+      "F23": "You own both décor and a utility in this room.",
+      "F24": "You control this room and share it with a rival.",
+      "F25": "Every slot here is filled.",
+      "F31": "You control at least two communal rooms.",
+      "F32": "You own a utility anywhere.",
+      "F33": "This garage borders a rival-controlled room.",
+      "F34": "You have items in three different rooms.",
+      "F35": "You own two or more two-slot items.",
+      "F41": "This is your only piece in this room.",
+      "F42": "You have pieces in both laundry and bathroom.",
+      "F43": "You control a neighbouring room.",
+      "F44": "You have no pieces in your bedroom.",
+      "F45": "You own a piece in the living room and the garage."
+    },
+    "utility": {
+      "F06": {
+        "op": "income",
+        "text": "Receive $1 before rent."
+      },
+      "F07": {
+        "op": "study",
+        "text": "Opportunity draws favour a two-point goal among the first two cards."
+      },
+      "F09": {
+        "op": "freelance",
+        "text": "Your first-round shift pays $1 more."
+      },
+      "F10": {
+        "op": "safe",
+        "text": "Get $1 back on bedroom installs."
+      },
+      "F16": {
+        "op": "catering",
+        "text": "Draw a furnishing after installing kitchen décor."
+      },
+      "F17": {
+        "op": "work_bonus",
+        "text": "Choose the coffee shift to earn $1 more."
+      },
+      "F18": {
+        "op": "pantry",
+        "text": "Furnishing draws favour a utility among the first three cards."
+      },
+      "F19": {
+        "op": "recipe",
+        "text": "Receive $1 when you draw an Opportunity."
+      },
+      "F20": {
+        "op": "freezer",
+        "text": "Earn $2 for playing an event with a helper."
+      },
+      "F27": {
+        "op": "projector",
+        "text": "Get $1 for playing an event alone."
+      },
+      "F28": {
+        "op": "console",
+        "text": "Draw an Opportunity after installing décor."
+      },
+      "F29": {
+        "op": "notice",
+        "text": "Draw a furnishing when you install a utility."
+      },
+      "F30": {
+        "op": "sound",
+        "text": "Draw a furnishing after playing an event."
+      },
+      "F36": {
+        "op": "bench",
+        "text": "Get $2 back on two-slot installs, up to the price paid."
+      },
+      "F38": {
+        "op": "storage",
+        "text": "Draws favour a furnishing costing $2 or less among the first three."
+      },
+      "F39": {
+        "op": "repair",
+        "text": "Get $1 back on challenges."
+      },
+      "F47": {
+        "op": "iron",
+        "text": "Get $1 back on one-slot installs."
+      },
+      "F48": {
+        "op": "rack",
+        "text": "Receive $1 when you draw a furnishing."
+      },
+      "F49": {
+        "op": "cabinet",
+        "text": "Opportunity draws favour a one-token event among the first three."
+      },
+      "F50": {
+        "op": "barber",
+        "text": "Earn $2 extra on a late shift started below your rent reserve."
+      }
+    },
+    "rooms": {
+      "R01": {
+        "name": "Showroom",
+        "text": "Get $2 back on an install costing at least $3 before discounts."
+      },
+      "R02": {
+        "name": "Paper round",
+        "text": "Draw a furnishing after an early shift."
+      },
+      "R03": {
+        "name": "Night owl",
+        "text": "Draw an Opportunity after a late shift."
+      },
+      "R04": {
+        "name": "Safety net",
+        "text": "If below rent, collect up to $2 toward the gap based on your starting balance."
+      },
+      "R05": {
+        "name": "Supper club",
+        "text": "Work earns you $1 and the poorest other housemate $1."
+      },
+      "R06": {
+        "name": "Encore",
+        "text": "Play a two-token event alone in round one and recover one action."
+      },
+      "R07": {
+        "name": "Clean slate",
+        "text": "Clear your rent bluff reputation on your last action."
+      },
+      "R08": {
+        "name": "Spin cycle",
+        "text": "Draw an extra card from the other deck."
+      },
+      "R09": {
+        "name": "Salvage",
+        "text": "After installation, draw the first utility among three furnishings, otherwise keep the first."
+      }
+    }
+  }
+}

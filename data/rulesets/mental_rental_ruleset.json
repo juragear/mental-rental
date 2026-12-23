@@ -1,0 +1,3246 @@
+{
+  "format_version": 1,
+  "ruleset_id": "mental-rental",
+  "version": "0.1.1-experiment.1",
+  "status": "experimental",
+  "source": {
+    "file": "Mental_Rental.xlsx",
+    "sha256": "acfc82d3f500e6e02fb6b6fa8526beeec4d299e029694c23f2198f754d1436c9",
+    "edition": "PLAYTEST 0.1",
+    "config_sheet": "Config",
+    "rules_sheet": "Rules",
+    "room_sheet": "Room tiles",
+    "furnishing_sheet": "Furnishing cards",
+    "opportunity_sheet": "Opportunity cards"
+  },
+  "config": {
+    "lease_months": 12,
+    "player_count": 4,
+    "rounds_per_month": 2,
+    "work_wage": 7,
+    "starting_cash": 6,
+    "ownership_tokens_per_player": 6,
+    "starting_furnishings": 2,
+    "starting_opportunities": 2,
+    "eviction_strikes": 3,
+    "challenge_surcharge": 2
+  },
+  "config_source": {
+    "lease_months": {
+      "row": 5,
+      "status": "Working",
+      "unit": "months"
+    },
+    "player_count": {
+      "row": 6,
+      "status": "Baseline",
+      "unit": "players"
+    },
+    "rounds_per_month": {
+      "row": 7,
+      "status": "Working",
+      "unit": "rounds"
+    },
+    "work_wage": {
+      "row": 8,
+      "status": "Trial",
+      "unit": "$ / action"
+    },
+    "starting_cash": {
+      "row": 9,
+      "status": "Trial",
+      "unit": "$ / player"
+    },
+    "ownership_tokens_per_player": {
+      "row": 10,
+      "status": "Trial",
+      "unit": "per player"
+    },
+    "starting_furnishings": {
+      "row": 11,
+      "status": "Trial",
+      "unit": "cards / player"
+    },
+    "starting_opportunities": {
+      "row": 12,
+      "status": "Trial",
+      "unit": "cards / player"
+    },
+    "eviction_strikes": {
+      "row": 13,
+      "status": "Trial",
+      "unit": "strikes"
+    },
+    "challenge_surcharge": {
+      "row": 14,
+      "status": "Trial",
+      "unit": "$ / replacement"
+    }
+  },
+  "mechanics": {
+    "setup": {
+      "source_rules": [
+        "order",
+        "resources",
+        "lease"
+      ],
+      "first_player": "random",
+      "seating": "clockwise",
+      "shuffle_decks": "separately",
+      "bedroom_assignment": "random_one_each",
+      "initial_rent": "assigned_room_rent",
+      "initial_payment": "first_settlement",
+      "public": [
+        "cash",
+        "available_tokens",
+        "banked_points",
+        "installed_furnishings",
+        "banked_goals"
+      ],
+      "private": [
+        "hand",
+        "inspection"
+      ],
+      "default_payment_destination": "bank_except_trades",
+      "first_player_tie_order": "clockwise_from_initial_first",
+      "deal_order": "one_per_seat_per_pass_from_initial_first",
+      "deal_decks": [
+        "furnishings",
+        "opportunities"
+      ]
+    },
+    "turns": {
+      "source_rules": [
+        "month",
+        "primary",
+        "guaranteed",
+        "draw",
+        "no_play",
+        "token_limit",
+        "reclaim"
+      ],
+      "starting_player_rotation": "one_seat_clockwise_each_month",
+      "round_order": "clockwise_from_monthly_starter",
+      "primary_actions_per_turn": 1,
+      "primary": {
+        "work": {
+          "credit_config": "work_wage"
+        },
+        "draw": {
+          "decks": [
+            "furnishings",
+            "opportunities"
+          ],
+          "take": 1,
+          "destination": "hand",
+          "recycle": "shuffle_matching_discards",
+          "excluded": [
+            "held",
+            "banked",
+            "active",
+            "resolving"
+          ],
+          "empty_after_recycle": "illegal_unless_legal_discard_pickup",
+          "partial_inspection": "available_only",
+          "fixed_quantity": "require_full_count_before_commit",
+          "inspection_min": "required_keeps_or_one_for_up_to"
+        },
+        "play": {
+          "choices": [
+            "install_from_hand",
+            "activate_held_event"
+          ],
+          "pay": "on_play"
+        }
+      },
+      "free": [
+        "trade",
+        "score_goal",
+        "reclaim_own_installed"
+      ],
+      "reclaim_per_own_turn": 1,
+      "hand_limit": null,
+      "tokens_required_for_work_or_draw": 0
+    },
+    "trading": {
+      "source_rules": [
+        "initiation",
+        "assets",
+        "commit",
+        "close",
+        "transfers",
+        "token_limit",
+        "repeated_trades"
+      ],
+      "initiator": "active_player",
+      "requires_active_participant": true,
+      "windows": [
+        "before_primary",
+        "after_primary"
+      ],
+      "responses": [
+        "counter",
+        "decline",
+        "accept"
+      ],
+      "reveal": "owner_choice",
+      "assets": [
+        "cash",
+        "held_card",
+        "installed_item",
+        "occupancy",
+        "rent_share",
+        "current_turn_permission"
+      ],
+      "nontransferable": [
+        "banked_vp",
+        "turn",
+        "player_colour"
+      ],
+      "consent": "all_affected",
+      "future_promises": "voluntary",
+      "settlement": "atomic_immediate",
+      "require_change": true,
+      "sale": {
+        "min_cash": 1,
+        "owner_must_change": true,
+        "buyer": "other_player"
+      },
+      "checks": [
+        "affordability",
+        "ownership",
+        "simultaneous_token_swap",
+        "final_occupancy",
+        "final_capacity",
+        "conserve_total_rent"
+      ],
+      "install_from_hand_in_trade": false,
+      "close": "active_turn_end",
+      "cash_affordability": "outgoing_total_at_start",
+      "disclosure": "owner_must_identify_offered_cards_to_participants_before_consent",
+      "terms_visibility": "participants",
+      "commit_visibility": "public_changes_and_private_hand_transfers"
+    },
+    "rooms": {
+      "source_rules": [
+        "placement",
+        "residents",
+        "displacement",
+        "control",
+        "replacement",
+        "challenge",
+        "reclaim",
+        "token_limit"
+      ],
+      "tokens_per_install": 1,
+      "count_slots_by": "printed_size",
+      "adjacency_required": false,
+      "sharing_consent": "all_moving_or_sharing",
+      "sleeping_places_per_player": 1,
+      "vacant_room_usable": true,
+      "rent_after_move": "last_agreement",
+      "displaced_sleepers": "rehouse_in_same_transaction",
+      "occupied_bed_sale": "preserve_sleepers",
+      "control": "unique_maximum_owned_slots",
+      "empty_or_tied_controller": null,
+      "space_by_agreement": "return_to_hand_with_owner_consent",
+      "full_room": {
+        "replacement_count": 1,
+        "controller_may_authorize": "replace_one_rival_item",
+        "monopoly_challenge": "full_communal_one_owner",
+        "challenge_cost_config": "challenge_surcharge",
+        "protect_beds_and_residents": true,
+        "requires_legal_install": true,
+        "return_item_and_token": true
+      },
+      "reinstall": "play_and_pay_again",
+      "relocate": "preserve_claim_no_repayment",
+      "installation_consent": "all_residents_of_any_occupied_sleeping_room",
+      "bundle_fit": "final_layout",
+      "replacement_check": "full_in_pre_install_layout",
+      "bundle_replacements_per_room": 1,
+      "return_by_agreement": "only_to_make_space_in_same_install",
+      "agreed_returns_use_free_reclaim": false,
+      "agreed_returns_limit": "only_items_needed_for_fit",
+      "bed_check": "final_layout",
+      "bundle_amenity_must_remain_installed": true
+    },
+    "opportunities": {
+      "source_rules": [
+        "opportunity",
+        "goal_timing",
+        "funding",
+        "event_resolution",
+        "discounts",
+        "stacking",
+        "inspect",
+        "contributions",
+        "card_availability",
+        "access"
+      ],
+      "sides": [
+        "bank_goal",
+        "play_event"
+      ],
+      "mutually_exclusive": true,
+      "goal": {
+        "transaction_limit_per_player": 1,
+        "held_before_trigger": "action_or_trade",
+        "settlement_limit_per_player": 1,
+        "requires_full_household_payment_at_settlement": true,
+        "bank": "face_up",
+        "bank_choice": "optional_immediate_choose_one_eligible",
+        "trigger_eligibility": "held_before_completing_transaction",
+        "earlier_same_turn_facts_count": true,
+        "settlement_check": "after_full_household_payment",
+        "numeric_counts": "at_least",
+        "paid_permission": "positive_cash_explicitly_for_access_then_use_same_turn"
+      },
+      "event": {
+        "choose_targets_and_consent_before_payment": true,
+        "active_pays_on_shared_event": true,
+        "min_per_paid_contributor": 1,
+        "declare_contributors_before_discount": true,
+        "shared_price_floor": "declared_contributor_count",
+        "overpayment_counts": false,
+        "free_event_contributors": 0,
+        "required_transfers_must_be_possible": true,
+        "min_optional_quantity": 1,
+        "resolve_once": true,
+        "bonus_chaining": "no_extra_amenity_or_event_from_bonus_draw_or_install",
+        "keep_played_card_out_until_resolved": true,
+        "discard": "after_resolution_or_expiry",
+        "active_until": "end_of_settlement",
+        "starts": "after_resolution",
+        "stack_same_active_name": false,
+        "stack_distinct": true,
+        "paid": "final_cost_positive",
+        "solo_price_floor": 0,
+        "selected_bonus_draw": "reserve_before_payment",
+        "recycle": "fresh_choice_on_new_draw",
+        "active_during": "through_settlement"
+      },
+      "amenity": {
+        "max_per_action": 1,
+        "access": "own_or_current_turn_permission",
+        "rent_beneficiary": "owner",
+        "guest_pass_consumes_allowance": true,
+        "work_event_plus_amenity": true,
+        "bonus_installs_count_for_goals": true,
+        "permission_subject": "player_and_item_until_turn_end",
+        "permission_ends_early": "item_leaves_play",
+        "allowance_consumed": "on_use",
+        "permission_survives": [
+          "in_place_sale",
+          "relocation"
+        ]
+      },
+      "cost": {
+        "discount_choice": "largest_only",
+        "floor": 0,
+        "printed_cost_ignores_discounts": true
+      },
+      "inspection": {
+        "private": true,
+        "unchosen": "bottom_any_order",
+        "short_pile": "available_only",
+        "exchange": "replacement_before_discard",
+        "direct_pickup": "visible_discard_required",
+        "multi_draw": "reserve_promised_cards_before_payment",
+        "bottom_order_by": "inspector",
+        "exchanged_card_destination": "matching_discard_after_replacement_reserved"
+      }
+    },
+    "settlement": {
+      "source_rules": [
+        "lease",
+        "residents",
+        "rent",
+        "lease_end",
+        "tie",
+        "default",
+        "transfers",
+        "goal_timing",
+        "objective"
+      ],
+      "rent_total": "sum_all_printed_rents_including_vacancies",
+      "minimum_share": 0,
+      "currency_unit": 1,
+      "payment": "simultaneous_min_cash_and_agreed_share",
+      "order": [
+        "passive_income",
+        "collect_shares",
+        "apply_household_shortfall",
+        "check_eviction",
+        "fully_paid_settlement_goals",
+        "expire_month_effects",
+        "advance_or_score"
+      ],
+      "strikes_per_unpaid_month": 1,
+      "carry_shortfall": false,
+      "remove_strikes_on_payment": false,
+      "individual_elimination": false,
+      "eviction_at_config": "eviction_strikes",
+      "eviction_winner": null,
+      "survivor_score": [
+        "banked_goal_vp",
+        "owned_installed_decor_vp"
+      ],
+      "tiebreak": [
+        "cash_desc",
+        "owned_installed_slots_desc",
+        "original_seat_asc"
+      ]
+    }
+  },
+  "rules": {
+    "objective": {
+      "row": 5,
+      "stage": "Setup",
+      "status": "Working",
+      "label": "Objective",
+      "text": "Survive the lease together. Eviction ends the game for everyone. If the lease survives, one player wins on points. Nobody drops out early."
+    },
+    "order": {
+      "row": 6,
+      "stage": "Setup",
+      "status": "Trial",
+      "label": "Seats and house",
+      "text": "Use four seats for the baseline test. Lay out all nine rooms. Choose a first player at random and seat clockwise. The first player passes clockwise each month. Keep the original seating order for ties."
+    },
+    "resources": {
+      "row": 7,
+      "stage": "Setup",
+      "status": "Trial",
+      "label": "Starting resources",
+      "text": "Shuffle each deck separately. Deal the starting hands, cash and tokens in Config. Keep hands private and cash, tokens, banked points and installed items public. Use the bank for all payments except trades."
+    },
+    "lease": {
+      "row": 8,
+      "stage": "Setup",
+      "status": "Trial",
+      "label": "Initial lease",
+      "text": "Randomly assign the four bedrooms, one each. Start at the printed rent shares. Each player must have one legal sleeping place. No rent is collected until the end of the first month."
+    },
+    "month": {
+      "row": 9,
+      "stage": "Turns",
+      "status": "Working",
+      "label": "Monthly sequence",
+      "text": "Each round, every player takes one turn clockwise starting with the monthly first player. After two complete rounds, settle rent. Continue until the lease ends or eviction occurs."
+    },
+    "primary": {
+      "row": 10,
+      "stage": "Turns",
+      "status": "Working",
+      "label": "Choose one action",
+      "text": "Work earns the configured wage. Draw takes the top card of either deck into hand. Play installs a held furnishing or activates a held event. Pay costs on Play. Trading and scoring are free."
+    },
+    "guaranteed": {
+      "row": 11,
+      "stage": "Turns",
+      "status": "Trial",
+      "label": "Guaranteed action",
+      "text": "Work and Draw always remain available, even with every token committed. Normal actions do not exhaust tokens. Only installed items reserve tokens. At full capacity, recover a token by taking back an item or selling it."
+    },
+    "draw": {
+      "row": 12,
+      "stage": "Turns",
+      "status": "Trial",
+      "label": "Draw limits",
+      "text": "Hands have no size limit. If a deck empties, shuffle its discard pile. Scored goals, held and active cards stay out. If still short, draw or inspect only available cards. An empty Draw with no discard is illegal. Work remains legal."
+    },
+    "initiation": {
+      "row": 13,
+      "stage": "Trading",
+      "status": "Working",
+      "label": "Who can trade",
+      "text": "Only the active player initiates a deal, before or after the action. Each deal includes that player. Other players may counter or decline. Bundle any number of exchanges with all affected players’ consent."
+    },
+    "assets": {
+      "row": 14,
+      "stage": "Trading",
+      "status": "Trial",
+      "label": "What transfers",
+      "text": "Trade cash, held cards, installed items, occupancy, rent shares and current-turn permission. The card owner chooses what to reveal before agreement. Banked VP, turns and player colours stay with their player. Future promises are voluntary."
+    },
+    "commit": {
+      "row": 15,
+      "stage": "Trading",
+      "status": "Trial",
+      "label": "Resolve together",
+      "text": "Validate the entire deal first. Everyone must afford their payment. Swap ownership tokens on installed items. Check final occupancy, capacity and total rent. Resolve all transfers together or void the whole deal. A trade cannot install a hand card."
+    },
+    "close": {
+      "row": 16,
+      "stage": "Trading",
+      "status": "Trial",
+      "label": "Time and refusal",
+      "text": "End talks when the active player ends their turn. No repeated offers are required. A refusal leaves the original position intact. No trades during settlement. Players can agree to cover a shortfall on the final active turn."
+    },
+    "placement": {
+      "row": 17,
+      "stage": "Rooms",
+      "status": "Working",
+      "label": "Placement",
+      "text": "One installed card uses its printed slots in one compatible room and one token of its owner. Bedroom means any bedroom unless restricted. Living means living room. Bath means bathroom. Bath / Laundry permits either. Slots are counted, with no adjacency test."
+    },
+    "residents": {
+      "row": 18,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Bedrooms and sharing",
+      "text": "All residents must approve installations in their sleeping room. Sharing requires consent of everyone moving or sharing. A vacated bedroom remains usable. Rent follows the last agreement until revised. Sharing never reduces the household bill."
+    },
+    "displacement": {
+      "row": 19,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Moving out",
+      "text": "Removing or moving a bed requires legal accommodation for every displaced sleeper in the same transaction. An occupied bed can change owners in place. Sleeping rights continue until a legal move. A bedroom with no residents requires no resident approval."
+    },
+    "control": {
+      "row": 20,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Control",
+      "text": "Count occupied slots by owner after each transaction. The sole highest total controls the room. Ties and empty rooms have no controller. A controller gains no ownership of other players’ items."
+    },
+    "replacement": {
+      "row": 21,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Full rooms",
+      "text": "Anyone may use free compatible slots. To make space, negotiate returns to hand with affected owners. In a full room, a controller may instead authorise replacing one rival item. Return it and its token to its owner. Normal bedroom and bed protections apply."
+    },
+    "challenge": {
+      "row": 22,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Challenge a monopoly",
+      "text": "If one player owns every slot in a full communal room, the active player may pay the bank a surcharge to replace one item without permission during installation. Tied full rooms need consent or owner removal. No displacement without a legal installation."
+    },
+    "reclaim": {
+      "row": 23,
+      "stage": "Rooms",
+      "status": "Trial",
+      "label": "Reclaim or move",
+      "text": "Once on your own turn, freely take one of your installed items back to hand. Return its token. Reinstallation costs another Play and its price. Relocation effects move installed items with their claims, without paying again. Check final fit and consent."
+    },
+    "opportunity": {
+      "row": 24,
+      "stage": "Cards",
+      "status": "Working",
+      "label": "Opportunity choice",
+      "text": "Score a held goal or play its event. Reveal the goal immediately after meeting its condition. Bank scored cards face up. Discard spent events after resolution or expiry. The same card can never do both."
+    },
+    "goal_timing": {
+      "row": 25,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Goal timing",
+      "text": "For action or trade goals, hold the goal before the triggering transaction. One goal per player per transaction. At settlement, check all settlement goals after rent, only if rent is fully paid. Each player may bank one settlement goal per month."
+    },
+    "funding": {
+      "row": 26,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Event funding",
+      "text": "Pay the printed cost on Play. Others may fund it by agreement. Each contributor, including the active player, pays at least $1 for a shared event. Keep the cost at or above the required contributor count. Free events require no contributors."
+    },
+    "event_resolution": {
+      "row": 27,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Event resolution",
+      "text": "Choose legal targets and secure consent before paying. A required transfer or draw must be possible. For optional quantities, perform at least one operation. A paid Play resolves once. Bonus draws and installations never trigger another event or extra amenity."
+    },
+    "discounts": {
+      "row": 28,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Effects and discounts",
+      "text": "Use at most one amenity per action. Owners may grant another player access for that turn only. A rent benefit goes to the owner. Apply only the largest discount to a cost, minimum $0. A printed-cost instruction ignores discounts."
+    },
+    "stacking": {
+      "row": 29,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Timing and stacking",
+      "text": "Immediate events resolve before another trade. Put month-long events face up until settlement ends. Identical active event names cannot stack. Distinct effects may combine. A Work bonus from an event and one amenity may coexist."
+    },
+    "inspect": {
+      "row": 30,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Inspect and exchange",
+      "text": "Inspect cards privately. Put unchosen cards on the bottom in any order. An exchange needs a replacement available before discarding. Set the played card aside until fully resolved. Never recycle that card into its own draw."
+    },
+    "rent": {
+      "row": 31,
+      "stage": "Settlement",
+      "status": "Trial",
+      "label": "Rent collection",
+      "text": "First pay passive income. Then pay each agreed share up to the cash available, simultaneously. A household shortfall adds one strike. Unpaid amounts expire. No negative cash, forced loans or elimination. Paid-up months do not remove strikes."
+    },
+    "lease_end": {
+      "row": 32,
+      "stage": "Settlement",
+      "status": "Trial",
+      "label": "Lease end",
+      "text": "At the strike limit, everyone loses immediately. Otherwise score eligible settlement goals, discard expired events and advance the month. After the last settlement, highest banked goal VP plus installed décor VP wins."
+    },
+    "tie": {
+      "row": 33,
+      "stage": "Settlement",
+      "status": "Trial",
+      "label": "Resolve a tie",
+      "text": "Break a VP tie by most cash remaining, then most occupied furnishing slots, then earliest seat in the original starting order. Each player has a unique initial seat."
+    },
+    "contributions": {
+      "row": 34,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Contributions and discounts",
+      "text": "The active player must contribute to a paid shared event. Declare contributors before discounts. Clamp the discounted price to at least $1 per declared contributor. No extra payments count as contributions. Guest pass uses the sole amenity allowance."
+    },
+    "card_availability": {
+      "row": 35,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Empty piles and timing",
+      "text": "A direct discard pickup needs a visible discard. A multi-player draw needs one card per promised recipient. Reserve those cards before paying. Temporary benefits begin after resolution. Open workshop ends if its named item leaves play."
+    },
+    "access": {
+      "row": 36,
+      "stage": "Cards",
+      "status": "Trial",
+      "label": "Amenity access",
+      "text": "For a Work, Draw or Play benefit, the active player needs ownership or permission. Workbench and Meal prep station still require normal placement, payment and tokens. Moving trolley uses an entire Play. Bonus installations count as installations for goals."
+    },
+    "transfers": {
+      "row": 37,
+      "stage": "Trading",
+      "status": "Trial",
+      "label": "Rent and cash limits",
+      "text": "Use whole dollars. Shares may reach zero and must sum to household rent. Everyone whose share, room, asset or payment changes must agree. A sale requires positive cash and a different owner. The bank can always pay."
+    },
+    "token_limit": {
+      "row": 38,
+      "stage": "Audit",
+      "status": "Guardrail",
+      "label": "All tokens locked",
+      "text": "A player with no loose tokens can still Work, Draw, play events or reclaim an item. A second installation requires a second free token. Token transfer is simultaneous so equal exchanges work at the cap."
+    },
+    "no_play": {
+      "row": 39,
+      "stage": "Audit",
+      "status": "Guardrail",
+      "label": "No legal play",
+      "text": "If both decks are exhausted and the player has no playable card, Work is legal. An illegal Play consumes no action or money. End the turn after one legal action and any closing trades."
+    },
+    "default": {
+      "row": 40,
+      "stage": "Audit",
+      "status": "Guardrail",
+      "label": "Final-month default",
+      "text": "A deliberate default can still cause collective defeat. The rules force payment from available cash. A player may spend down their cash beforehand. Test this political risk separately from forced payment."
+    },
+    "scarcity": {
+      "row": 41,
+      "stage": "Audit",
+      "status": "Watch",
+      "label": "Action scarcity",
+      "text": "Two actions per month can leave only one discretionary action after Work. Starting hands allow early deals. Record months with two Work actions and installations per player."
+    },
+    "repeated_trades": {
+      "row": 42,
+      "stage": "Audit",
+      "status": "Watch",
+      "label": "Repeated trades",
+      "text": "Friends can exchange rooms or cash to trigger easy goals. Require an actual state change. The one-goal limit and finite hand constrain this, but collusion remains possible."
+    },
+    "last_turn": {
+      "row": 43,
+      "stage": "Audit",
+      "status": "Watch",
+      "label": "Last turn advantage",
+      "text": "The final player can change the rent split or control after others have acted. Rotate first player monthly. Compare seat wins and last-turn displacement in human tests."
+    },
+    "event_timing": {
+      "row": 44,
+      "stage": "Audit",
+      "status": "Watch",
+      "label": "Event timing",
+      "text": "Overtime may benefit the next player more than its sponsor. A late event can have little value. Check whether players bargain for contributions or consistently keep it as a goal."
+    },
+    "income_scoring": {
+      "row": 45,
+      "stage": "Audit",
+      "status": "Watch",
+      "label": "Income and scoring",
+      "text": "Track whether the PC, work bonuses or simply drawing goals outperform negotiated deals. Compare equal starting hands with trading enabled and disabled. No balance claim follows from structural checks."
+    }
+  },
+  "rooms": [
+    {
+      "id": "R01",
+      "name": "Master bedroom",
+      "row": 5,
+      "tag": "Bedroom",
+      "slots": 4,
+      "beds": 2,
+      "rent": 8,
+      "effect": "Starts private. A second occupant can move in by agreement.",
+      "placement": "The second bed is built in. Negotiate a split of the total house rent."
+    },
+    {
+      "id": "R02",
+      "name": "Front bedroom",
+      "row": 6,
+      "tag": "Bedroom",
+      "slots": 3,
+      "beds": 1,
+      "rent": 6,
+      "effect": "A Double bed permits a second occupant.",
+      "placement": "One of two standard rooms. The location identifies the room for trades."
+    },
+    {
+      "id": "R03",
+      "name": "Back bedroom",
+      "row": 7,
+      "tag": "Bedroom",
+      "slots": 3,
+      "beds": 1,
+      "rent": 6,
+      "effect": "A Double bed permits a second occupant.",
+      "placement": "Same capacity and rent as the front bedroom."
+    },
+    {
+      "id": "R04",
+      "name": "Small bedroom",
+      "row": 8,
+      "tag": "Bedroom",
+      "slots": 2,
+      "beds": 1,
+      "rent": 4,
+      "effect": "Single occupancy. A large item fills both slots.",
+      "placement": "Lowest suggested rent. Cannot host a Double bed."
+    },
+    {
+      "id": "R05",
+      "name": "Kitchen",
+      "row": 9,
+      "tag": "Kitchen",
+      "slots": 3,
+      "beds": 0,
+      "rent": 0,
+      "effect": "Hosts food and purchasing amenities.",
+      "placement": "The kitchen is the only location for Meal prep station."
+    },
+    {
+      "id": "R06",
+      "name": "Living room",
+      "row": 10,
+      "tag": "Living",
+      "slots": 4,
+      "beds": 0,
+      "rent": 0,
+      "effect": "A Sofa bed opens one sleeping place.",
+      "placement": "The occupant must move before the bed leaves."
+    },
+    {
+      "id": "R07",
+      "name": "Bathroom",
+      "row": 11,
+      "tag": "Bath",
+      "slots": 2,
+      "beds": 0,
+      "rent": 0,
+      "effect": "Hosts grooming and storage amenities.",
+      "placement": "A two-slot item fills the room."
+    },
+    {
+      "id": "R08",
+      "name": "Laundry",
+      "row": 12,
+      "tag": "Laundry",
+      "slots": 2,
+      "beds": 0,
+      "rent": 0,
+      "effect": "Hosts card recovery and clothing amenities.",
+      "placement": "Two separate owners can tie for control."
+    },
+    {
+      "id": "R09",
+      "name": "Garage",
+      "row": 13,
+      "tag": "Garage",
+      "slots": 4,
+      "beds": 0,
+      "rent": 0,
+      "effect": "Hosts workshop and relocation amenities.",
+      "placement": "The only location for the Workbench."
+    }
+  ],
+  "rulings": [
+    {
+      "id": "D03",
+      "rules": [
+        "order",
+        "resources",
+        "tie"
+      ],
+      "question": "Which seat anchors the original tie order and in what order are starting cards dealt?",
+      "resolution": "Deal clockwise from the randomly selected original first player, one per seat per pass, Furnishings first. Freeze this initial seat order for ties."
+    },
+    {
+      "id": "D04",
+      "rules": [
+        "guaranteed",
+        "draw",
+        "event_resolution",
+        "card_availability",
+        "no_play"
+      ],
+      "question": "When stock is short, how do fixed single-recipient draws differ from inspections and promised multi-recipient draws?",
+      "resolution": "Recycle eligible discards first. Fixed draws require the full quantity. Inspections may be short if the required keep is possible. A direct discard pickup requires a visible card."
+    },
+    {
+      "id": "D05",
+      "rules": [
+        "initiation",
+        "assets",
+        "commit",
+        "transfers",
+        "repeated_trades"
+      ],
+      "question": "Can outgoing cash use incoming funds, can unseen cards be sold, who sees a proposal and what qualifies as a real change?",
+      "resolution": "Validate outgoing cash before incoming transfers and ownership tokens on the final layout. Reveal offered cards to all parties before consent. Keep proposals among participants. Reject net-zero exchanges."
+    },
+    {
+      "id": "D06",
+      "rules": [
+        "residents",
+        "replacement",
+        "challenge",
+        "placement",
+        "access"
+      ],
+      "question": "When are fit and replacement checked for a bundle such as F16 in R05, and who approves work in an occupied living room?",
+      "resolution": "Use final slot occupancy, one replacement per initially full room and consent from all sleepers. Keep the enabling amenity installed. Reduce Meal prep station to one slot so a legal two-item install fits in R05.",
+      "changes": [
+        {
+          "card_id": "F16",
+          "field": "slots",
+          "cell": "Furnishing cards!F20",
+          "from": 2,
+          "to": 1,
+          "reason": "Two one-slot kitchen installations can fit beside the station in R05."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "rules": [
+        "reclaim",
+        "replacement",
+        "token_limit",
+        "guaranteed",
+        "transfers"
+      ],
+      "question": "Can a bank sale occur, which returns count against voluntary reclaim and how many negotiated returns may be bundled?",
+      "resolution": "Sales require another player. Negotiated returns can only free necessary space within the installation and do not spend a separate voluntary reclaim."
+    },
+    {
+      "id": "D08",
+      "rules": [
+        "opportunity",
+        "goal_timing"
+      ],
+      "question": "Is banking optional, how are multiple eligible goals chosen and how do O31, O34 and O48 count assets and earlier turn facts?",
+      "resolution": "Banking is optional at the immediate window. Hold a goal before the completing transaction. Same-turn evidence may predate that transaction. O31 accepts held and installed furnishings in one sale. Link O34 to a paid grant consumed this turn."
+    },
+    {
+      "id": "D09",
+      "rules": [
+        "funding",
+        "contributions",
+        "discounts",
+        "card_availability",
+        "event_resolution"
+      ],
+      "question": "Can solo costs reach zero, when is an event paid for F30 and what if its bonus draw cannot occur?",
+      "resolution": "A solo event can reach zero. A shared event costs at least one dollar per contributor. F30 requires positive final cost. Reserve any selected required bonus before paying."
+    },
+    {
+      "id": "D10",
+      "rules": [
+        "access",
+        "discounts",
+        "card_availability",
+        "inspect"
+      ],
+      "question": "How do sale and relocation affect grants, when is the allowance used and who orders the inspected remainder?",
+      "resolution": "Turn access follows the installed item through moves and sales and ends on removal or turn end. Consume the amenity allowance on use. The inspector orders the remainder."
+    },
+    {
+      "id": "D11",
+      "rules": [
+        "rent",
+        "goal_timing",
+        "lease_end",
+        "tie"
+      ],
+      "question": "Confirm the trial scoring and settlement order including a last-month shortfall below the strike limit.",
+      "resolution": "Apply the workbook trial settlement and scoring. The last underpaid month may survive below the strike threshold, with no settlement goals that month."
+    },
+    {
+      "id": "D15",
+      "rules": [
+        "opportunity",
+        "draw",
+        "inspect",
+        "event_resolution"
+      ],
+      "question": "Can a recycled event later score its goal, where do exchanged cards go and can Odd jobs yield zero with no qualifying rooms?",
+      "resolution": "A spent event gets a fresh choice when drawn again. Banked cards never recycle. Reserve the replacement before discarding to the matching pile. Odd jobs requires an eligible room."
+    },
+    {
+      "id": "D16",
+      "rules": [
+        "goal_timing"
+      ],
+      "question": "Does O29 require the same bedroom and do numeric conditions without explicit thresholds mean exactly or at least the printed number?",
+      "resolution": "O29 requires both types in one bedroom. Numeric goals use at least the printed count unless explicitly exact."
+    }
+  ],
+  "furnishings": [
+    {
+      "id": "F01",
+      "row": 5,
+      "name": "Monstera",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 1,
+      "slots": 1,
+      "vp": 1,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F02",
+      "row": 6,
+      "name": "Reading lamp",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F03",
+      "row": 7,
+      "name": "Art print",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F04",
+      "row": 8,
+      "name": "Woven rug",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 3,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F05",
+      "row": 9,
+      "name": "Vintage dresser",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 4,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F06",
+      "row": 10,
+      "name": "PC",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Rent",
+      "text": "Receive $1 before rent. Only the owner receives this income.",
+      "effect": {
+        "op": "income",
+        "recipient": "owner",
+        "amount": 1,
+        "when": "before_rent"
+      }
+    },
+    {
+      "id": "F07",
+      "row": 11,
+      "name": "Bookshelf",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "For an Opportunity Draw, inspect two cards and keep one.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "opportunities",
+        "inspect": 2,
+        "keep": 1
+      }
+    },
+    {
+      "id": "F08",
+      "row": 12,
+      "name": "Double bed",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Front / Back",
+      "allowed_rooms": [
+        "R02",
+        "R03"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Space",
+      "text": "Add one bed to the front or back bedroom only.",
+      "effect": {
+        "op": "add_beds",
+        "count": 1
+      }
+    },
+    {
+      "id": "F09",
+      "row": 13,
+      "name": "Writing desk",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Work",
+      "text": "After working, you may discard one card to draw one from the same deck.",
+      "effect": {
+        "op": "exchange",
+        "optional": true,
+        "when": "after_work",
+        "source": "hand",
+        "count": 1,
+        "replacement": "same_deck"
+      }
+    },
+    {
+      "id": "F10",
+      "row": 14,
+      "name": "Bedside safe",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bedroom",
+      "allowed_rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Reduce the cost of installing a bedroom item by $1.",
+      "effect": {
+        "op": "discount",
+        "target": "install",
+        "room_tag": "Bedroom",
+        "amount": 1
+      }
+    },
+    {
+      "id": "F11",
+      "row": 15,
+      "name": "Herb pots",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 1,
+      "slots": 1,
+      "vp": 1,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F12",
+      "row": 16,
+      "name": "Copper pans",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F13",
+      "row": 17,
+      "name": "Tile mural",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F14",
+      "row": 18,
+      "name": "Breakfast bar",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 3,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F15",
+      "row": 19,
+      "name": "Oak table",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 4,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F16",
+      "row": 20,
+      "name": "Meal prep station",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 4,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Install two Kitchen items in one Play. Pay for both.",
+      "effect": {
+        "op": "install_bundle",
+        "count": 2,
+        "room_tag": "Kitchen",
+        "pay": "each"
+      },
+      "revision": "D06"
+    },
+    {
+      "id": "F17",
+      "row": 21,
+      "name": "Coffee maker",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Work",
+      "text": "Earn $1 extra on this Work action.",
+      "effect": {
+        "op": "work_bonus",
+        "amount": 1
+      }
+    },
+    {
+      "id": "F18",
+      "row": 22,
+      "name": "Pantry",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "For a Furnishing Draw, inspect two cards and keep one.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "furnishings",
+        "inspect": 2,
+        "keep": 1
+      }
+    },
+    {
+      "id": "F19",
+      "row": 23,
+      "name": "Recipe file",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "Before drawing, inspect the top card of either deck. Then choose your deck.",
+      "effect": {
+        "op": "peek_choose_deck",
+        "inspect": 1,
+        "deck": "either",
+        "when": "before_draw"
+      }
+    },
+    {
+      "id": "F20",
+      "row": 24,
+      "name": "Freezer",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Kitchen",
+      "allowed_rooms": [
+        "R05"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Reduce the total cost of an event with at least two contributors by $2.",
+      "effect": {
+        "op": "discount",
+        "target": "event",
+        "min_contributors": 2,
+        "amount": 2
+      }
+    },
+    {
+      "id": "F21",
+      "row": 25,
+      "name": "Framed poster",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 1,
+      "slots": 1,
+      "vp": 1,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F22",
+      "row": 26,
+      "name": "Floor lamp",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F23",
+      "row": 27,
+      "name": "Record wall",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F24",
+      "row": 28,
+      "name": "Plush sofa",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 3,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F25",
+      "row": 29,
+      "name": "Wall tapestry",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 4,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F26",
+      "row": 30,
+      "name": "Sofa bed",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Space",
+      "text": "Add one bed to the living room.",
+      "effect": {
+        "op": "add_beds",
+        "count": 1
+      }
+    },
+    {
+      "id": "F27",
+      "row": 31,
+      "name": "Projector",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Reduce the cost of an event by $1.",
+      "effect": {
+        "op": "discount",
+        "target": "event",
+        "amount": 1
+      }
+    },
+    {
+      "id": "F28",
+      "row": 32,
+      "name": "Games console",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "After drawing a Furnishing, you may exchange it for the top Opportunity.",
+      "effect": {
+        "op": "exchange",
+        "optional": true,
+        "when": "after_draw",
+        "source": "just_drawn_furnishing",
+        "count": 1,
+        "replacement": "opportunities"
+      }
+    },
+    {
+      "id": "F29",
+      "row": 33,
+      "name": "Noticeboard",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "After drawing an Opportunity, you may exchange it for the top Furnishing.",
+      "effect": {
+        "op": "exchange",
+        "optional": true,
+        "when": "after_draw",
+        "source": "just_drawn_opportunity",
+        "count": 1,
+        "replacement": "furnishings"
+      }
+    },
+    {
+      "id": "F30",
+      "row": 34,
+      "name": "Sound system",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Living",
+      "allowed_rooms": [
+        "R06"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Play",
+      "text": "After resolving a paid event, draw one Furnishing.",
+      "effect": {
+        "op": "draw",
+        "when": "after_paid_event",
+        "deck": "furnishings",
+        "count": 1
+      }
+    },
+    {
+      "id": "F31",
+      "row": 35,
+      "name": "Enamel sign",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 1,
+      "slots": 1,
+      "vp": 1,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F32",
+      "row": 36,
+      "name": "Tool display",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F33",
+      "row": 37,
+      "name": "Neon sign",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F34",
+      "row": 38,
+      "name": "Vintage bike",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 3,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F35",
+      "row": 39,
+      "name": "Surfboard rack",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 4,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F36",
+      "row": 40,
+      "name": "Workbench",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Install two furnishings with one Play. Pay both costs and use one token for each.",
+      "effect": {
+        "op": "install_bundle",
+        "count": 2,
+        "pay": "each"
+      }
+    },
+    {
+      "id": "F37",
+      "row": 41,
+      "name": "Moving trolley",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Relocate up to two installed items in one Play, with owner consent.",
+      "effect": {
+        "op": "relocate",
+        "min": 1,
+        "max": 2,
+        "owner_consent": true,
+        "uses_whole_play": true
+      }
+    },
+    {
+      "id": "F38",
+      "row": 42,
+      "name": "Storage rack",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "When installing an item you may first take back one of your items from a different room.",
+      "effect": {
+        "op": "reclaim",
+        "when": "before_install",
+        "optional": true,
+        "owner": "self",
+        "room": "other_than_destination",
+        "count": 1
+      }
+    },
+    {
+      "id": "F39",
+      "row": 43,
+      "name": "Repair bench",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "Take the top discarded Furnishing instead of drawing from a deck.",
+      "effect": {
+        "op": "take_discard",
+        "deck": "furnishings",
+        "position": "top",
+        "replaces": "draw"
+      }
+    },
+    {
+      "id": "F40",
+      "row": 44,
+      "name": "Folding cart",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Garage",
+      "allowed_rooms": [
+        "R09"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Install one furnishing and relocate one other installed item with owner consent.",
+      "effect": {
+        "op": "install_and_move",
+        "install": 1,
+        "relocate_other": 1,
+        "owner_consent": true
+      }
+    },
+    {
+      "id": "F41",
+      "row": 45,
+      "name": "Orchid",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bath / Laundry",
+      "allowed_rooms": [
+        "R07",
+        "R08"
+      ],
+      "cost": 1,
+      "slots": 1,
+      "vp": 1,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F42",
+      "row": 46,
+      "name": "Linen set",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bath / Laundry",
+      "allowed_rooms": [
+        "R07",
+        "R08"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F43",
+      "row": 47,
+      "name": "Round mirror",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bath / Laundry",
+      "allowed_rooms": [
+        "R07",
+        "R08"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 2,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F44",
+      "row": 48,
+      "name": "Vanity unit",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bath / Laundry",
+      "allowed_rooms": [
+        "R07",
+        "R08"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 3,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F45",
+      "row": 49,
+      "name": "Mosaic panel",
+      "type": "Décor",
+      "copies": 1,
+      "tag": "Bath / Laundry",
+      "allowed_rooms": [
+        "R07",
+        "R08"
+      ],
+      "cost": 5,
+      "slots": 2,
+      "vp": 4,
+      "timing": "Lease end",
+      "text": "Score printed VP if you own this installed item at lease end.",
+      "effect": {
+        "op": "score_installed_decor",
+        "recipient": "owner",
+        "amount_from": "vp"
+      }
+    },
+    {
+      "id": "F46",
+      "row": 50,
+      "name": "Washing machine",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Laundry",
+      "allowed_rooms": [
+        "R08"
+      ],
+      "cost": 3,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Work",
+      "text": "After working you may exchange one held Furnishing for the top discarded Furnishing.",
+      "effect": {
+        "op": "exchange",
+        "optional": true,
+        "when": "after_work",
+        "source": "held_furnishing",
+        "count": 1,
+        "replacement": "top_furnishing_discard"
+      }
+    },
+    {
+      "id": "F47",
+      "row": 51,
+      "name": "Steam iron",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Laundry",
+      "allowed_rooms": [
+        "R08"
+      ],
+      "cost": 2,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Play",
+      "text": "Reduce the cost of installing a one-slot item by $1.",
+      "effect": {
+        "op": "discount",
+        "target": "install",
+        "slots": 1,
+        "amount": 1
+      }
+    },
+    {
+      "id": "F48",
+      "row": 52,
+      "name": "Drying rack",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Laundry",
+      "allowed_rooms": [
+        "R08"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "For a Furnishing Draw, inspect three cards. Keep one one-slot item if present, otherwise keep the first card.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "furnishings",
+        "inspect": 3,
+        "keep": 1,
+        "prefer": {
+          "slots": 1
+        },
+        "fallback": "first"
+      }
+    },
+    {
+      "id": "F49",
+      "row": 53,
+      "name": "Bathroom cabinet",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bath",
+      "allowed_rooms": [
+        "R07"
+      ],
+      "cost": 3,
+      "slots": 1,
+      "vp": 0,
+      "timing": "Draw",
+      "text": "For an Opportunity Draw, inspect three cards. Keep one worth 2 VP if present, otherwise keep the first card.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "opportunities",
+        "inspect": 3,
+        "keep": 1,
+        "prefer": {
+          "goal_vp": 2
+        },
+        "fallback": "first"
+      }
+    },
+    {
+      "id": "F50",
+      "row": 54,
+      "name": "Barber chair",
+      "type": "Amenity",
+      "copies": 1,
+      "tag": "Bath",
+      "allowed_rooms": [
+        "R07"
+      ],
+      "cost": 4,
+      "slots": 2,
+      "vp": 0,
+      "timing": "Work",
+      "text": "After working you may pay $2 to draw one Opportunity.",
+      "effect": {
+        "op": "pay_draw",
+        "when": "after_work",
+        "optional": true,
+        "cost": 2,
+        "deck": "opportunities",
+        "count": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "key": "moving_day",
+      "name": "Moving day",
+      "cost": 3,
+      "expires": "Immediate",
+      "text": "Relocate up to three installed items with owner consent.",
+      "effect": {
+        "op": "relocate",
+        "min": 1,
+        "max": 3,
+        "owner_consent": true
+      }
+    },
+    {
+      "key": "garage_sale",
+      "name": "Garage sale",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Draw three Furnishings. Give at least one to another consenting player and keep the rest.",
+      "effect": {
+        "op": "draw_and_give",
+        "deck": "furnishings",
+        "draw": 3,
+        "give_min": 1,
+        "recipient": "consenting_other",
+        "keep_remainder": true
+      }
+    },
+    {
+      "key": "house_party",
+      "name": "House party",
+      "cost": 4,
+      "expires": "Immediate",
+      "text": "Each cash contributor draws one Opportunity, starting with you in turn order. Require at least two contributors.",
+      "effect": {
+        "op": "draw_per_contributor",
+        "deck": "opportunities",
+        "count": 1,
+        "min_contributors": 2,
+        "order": "clockwise_from_actor"
+      }
+    },
+    {
+      "key": "overtime",
+      "name": "Overtime",
+      "cost": 0,
+      "expires": "Month end",
+      "text": "Each Work action earns $2 extra until this month ends.",
+      "effect": {
+        "op": "work_bonus",
+        "scope": "all",
+        "amount": 2
+      }
+    },
+    {
+      "key": "flatpack_weekend",
+      "name": "Flatpack weekend",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Install up to two furnishings from your hand. Pay both printed installation costs.",
+      "effect": {
+        "op": "install_bundle",
+        "min": 1,
+        "max": 2,
+        "source": "hand",
+        "pay": "printed_each"
+      }
+    },
+    {
+      "key": "spring_clean",
+      "name": "Spring clean",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Return up to two of your installed items to hand and recover their tokens.",
+      "effect": {
+        "op": "reclaim",
+        "owner": "self",
+        "min": 1,
+        "max": 2,
+        "return_tokens": true
+      }
+    },
+    {
+      "key": "clearance_sale",
+      "name": "Clearance sale",
+      "cost": 1,
+      "expires": "Month end",
+      "text": "Furnishings cost $2 less to install for everyone until this month ends.",
+      "effect": {
+        "op": "discount",
+        "target": "install",
+        "scope": "all",
+        "amount": 2
+      }
+    },
+    {
+      "key": "payday",
+      "name": "Payday",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Receive $4 from the bank immediately.",
+      "effect": {
+        "op": "income",
+        "recipient": "actor",
+        "amount": 4
+      }
+    },
+    {
+      "key": "swap_meet",
+      "name": "Swap meet",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Each consenting participant may discard one hand card and draw one from either deck. Resolve in turn order from you.",
+      "effect": {
+        "op": "group_exchange",
+        "participants": "consenting",
+        "count_per_participant": 1,
+        "optional_each": true,
+        "source": "hand",
+        "replacement": "either_deck",
+        "order": "clockwise_from_actor"
+      }
+    },
+    {
+      "key": "delivery_van",
+      "name": "Delivery van",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Draw two Furnishings. Keep one and offer the other to a housemate. Discard it if declined.",
+      "effect": {
+        "op": "draw_keep_offer",
+        "deck": "furnishings",
+        "draw": 2,
+        "keep": 1,
+        "offer": 1,
+        "recipient": "other",
+        "on_decline": "discard"
+      }
+    },
+    {
+      "key": "open_workshop",
+      "name": "Open workshop",
+      "cost": 2,
+      "expires": "Month end",
+      "text": "All players may use the ability of one named installed Work or Draw amenity this month without paying its owner.",
+      "effect": {
+        "op": "grant_access",
+        "scope": "all",
+        "target": "named_installed_amenity",
+        "timings": [
+          "Work",
+          "Draw"
+        ],
+        "owner_payment": 0,
+        "end_early": "item_leaves_play"
+      }
+    },
+    {
+      "key": "neighbourly_favour",
+      "name": "Neighbourly favour",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "You and one consenting housemate each draw one Furnishing, you first.",
+      "effect": {
+        "op": "draw_with_other",
+        "deck": "furnishings",
+        "recipients": [
+          "actor",
+          "consenting_other"
+        ],
+        "count_each": 1,
+        "order": "actor_first"
+      }
+    },
+    {
+      "key": "estate_sale",
+      "name": "Estate sale",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Inspect the top four Furnishings and keep up to two. Return the rest to the bottom.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "furnishings",
+        "inspect": 4,
+        "keep_min": 1,
+        "keep_max": 2
+      }
+    },
+    {
+      "key": "night_market",
+      "name": "Night market",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Inspect three Opportunities and keep one. Return the others to the bottom.",
+      "effect": {
+        "op": "inspect_keep",
+        "deck": "opportunities",
+        "inspect": 3,
+        "keep": 1
+      }
+    },
+    {
+      "key": "rearrange",
+      "name": "Rearrange",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Swap the rooms of two compatible installed items with both owners’ consent.",
+      "effect": {
+        "op": "swap_rooms",
+        "items": 2,
+        "compatible": true,
+        "owner_consent": true
+      }
+    },
+    {
+      "key": "cash_in_hand",
+      "name": "Cash in hand",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Discard one other hand card to receive $5 from the bank.",
+      "effect": {
+        "op": "discard_for_cash",
+        "other_hand_cards": 1,
+        "recipient": "actor",
+        "amount": 5
+      }
+    },
+    {
+      "key": "showroom",
+      "name": "Showroom",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Take the top discarded Furnishing into your hand. You may install it now at its printed cost.",
+      "effect": {
+        "op": "take_discard",
+        "deck": "furnishings",
+        "position": "top",
+        "optional_install": "printed_cost"
+      }
+    },
+    {
+      "key": "rent_fundraiser",
+      "name": "Rent fundraiser",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Choose two other housemates. Each receives $2 from the bank.",
+      "effect": {
+        "op": "income",
+        "recipient": "selected_others",
+        "recipients": 2,
+        "amount_each": 2
+      }
+    },
+    {
+      "key": "room_makeover",
+      "name": "Room makeover",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Take one of your installed items back to hand. Install a different item from hand in that room at a $2 discount.",
+      "effect": {
+        "op": "replace_own",
+        "return_to_hand": 1,
+        "install_different": 1,
+        "room": "same",
+        "discount": 2
+      }
+    },
+    {
+      "key": "group_order",
+      "name": "Group order",
+      "cost": 2,
+      "expires": "Immediate",
+      "text": "Each contributor draws a Furnishing, starting with you in turn order. Require at least two contributors.",
+      "effect": {
+        "op": "draw_per_contributor",
+        "deck": "furnishings",
+        "count": 1,
+        "min_contributors": 2,
+        "order": "clockwise_from_actor"
+      }
+    },
+    {
+      "key": "odd_jobs",
+      "name": "Odd jobs",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Receive $1 per communal room where you own an installed furnishing, up to $4.",
+      "effect": {
+        "op": "income_by_rooms",
+        "recipient": "actor",
+        "per_distinct_communal_with_owned_item": 1,
+        "cap": 4,
+        "min_qualifying_rooms": 1
+      }
+    },
+    {
+      "key": "guest_pass",
+      "name": "Guest pass",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Use one consenting owner’s installed Draw amenity for a bonus Draw now.",
+      "effect": {
+        "op": "use_draw_amenity",
+        "owner_consent": true,
+        "bonus_draws": 1,
+        "consumes_amenity": true
+      }
+    },
+    {
+      "key": "change_of_plans",
+      "name": "Change of plans",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Discard up to two other hand cards. Draw the same number from a single deck of your choice.",
+      "effect": {
+        "op": "exchange",
+        "source": "other_hand_cards",
+        "min": 1,
+        "max": 2,
+        "replacement": "one_chosen_deck",
+        "draw": "discard_count"
+      }
+    },
+    {
+      "key": "free_pickup",
+      "name": "Free pickup",
+      "cost": 1,
+      "expires": "Immediate",
+      "text": "Install one furnishing from your hand at a $3 discount.",
+      "effect": {
+        "op": "discounted_install",
+        "source": "hand",
+        "count": 1,
+        "discount": 3
+      }
+    },
+    {
+      "key": "mutual_aid",
+      "name": "Mutual aid",
+      "cost": 0,
+      "expires": "Immediate",
+      "text": "Give one other hand card to a consenting housemate. Both of you receive $1 from the bank.",
+      "effect": {
+        "op": "give_and_reward",
+        "other_hand_cards": 1,
+        "recipient": "consenting_other",
+        "amount_each": 1,
+        "beneficiaries": [
+          "actor",
+          "recipient"
+        ]
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "O01",
+      "row": 5,
+      "copies": 1,
+      "goal": {
+        "name": "Room to move / kitchen",
+        "condition": "At settlement, control the kitchen.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_room",
+          "room": "R05"
+        }
+      },
+      "event_key": "moving_day"
+    },
+    {
+      "id": "O02",
+      "row": 6,
+      "copies": 1,
+      "goal": {
+        "name": "Room to move / living room",
+        "condition": "At settlement, control the living room.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_room",
+          "room": "R06"
+        }
+      },
+      "event_key": "garage_sale"
+    },
+    {
+      "id": "O03",
+      "row": 7,
+      "copies": 1,
+      "goal": {
+        "name": "Room to move / bathroom",
+        "condition": "At settlement, control the bathroom.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_room",
+          "room": "R07"
+        }
+      },
+      "event_key": "house_party"
+    },
+    {
+      "id": "O04",
+      "row": 8,
+      "copies": 1,
+      "goal": {
+        "name": "Room to move / laundry",
+        "condition": "At settlement, control the laundry.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_room",
+          "room": "R08"
+        }
+      },
+      "event_key": "overtime"
+    },
+    {
+      "id": "O05",
+      "row": 9,
+      "copies": 1,
+      "goal": {
+        "name": "Room to move / garage",
+        "condition": "At settlement, control the garage.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_room",
+          "room": "R09"
+        }
+      },
+      "event_key": "flatpack_weekend"
+    },
+    {
+      "id": "O06",
+      "row": 10,
+      "copies": 1,
+      "goal": {
+        "name": "Finishing touches / kitchen",
+        "condition": "At settlement, own installed décor in the kitchen.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Décor",
+          "room": "R05"
+        }
+      },
+      "event_key": "spring_clean"
+    },
+    {
+      "id": "O07",
+      "row": 11,
+      "copies": 1,
+      "goal": {
+        "name": "Finishing touches / living room",
+        "condition": "At settlement, own installed décor in the living room.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Décor",
+          "room": "R06"
+        }
+      },
+      "event_key": "clearance_sale"
+    },
+    {
+      "id": "O08",
+      "row": 12,
+      "copies": 1,
+      "goal": {
+        "name": "Finishing touches / bathroom",
+        "condition": "At settlement, own installed décor in the bathroom.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Décor",
+          "room": "R07"
+        }
+      },
+      "event_key": "payday"
+    },
+    {
+      "id": "O09",
+      "row": 13,
+      "copies": 1,
+      "goal": {
+        "name": "Finishing touches / laundry",
+        "condition": "At settlement, own installed décor in the laundry.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Décor",
+          "room": "R08"
+        }
+      },
+      "event_key": "swap_meet"
+    },
+    {
+      "id": "O10",
+      "row": 14,
+      "copies": 1,
+      "goal": {
+        "name": "Finishing touches / garage",
+        "condition": "At settlement, own installed décor in the garage.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Décor",
+          "room": "R09"
+        }
+      },
+      "event_key": "delivery_van"
+    },
+    {
+      "id": "O11",
+      "row": 15,
+      "copies": 1,
+      "goal": {
+        "name": "Fully furnished / kitchen",
+        "condition": "At settlement, the kitchen is full and you own at least one item there.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "full_room_with_owned_item",
+          "room": "R05"
+        }
+      },
+      "event_key": "open_workshop"
+    },
+    {
+      "id": "O12",
+      "row": 16,
+      "copies": 1,
+      "goal": {
+        "name": "Fully furnished / living room",
+        "condition": "At settlement, the living room is full and you own at least one item there.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "full_room_with_owned_item",
+          "room": "R06"
+        }
+      },
+      "event_key": "neighbourly_favour"
+    },
+    {
+      "id": "O13",
+      "row": 17,
+      "copies": 1,
+      "goal": {
+        "name": "Fully furnished / bathroom",
+        "condition": "At settlement, the bathroom is full and you own at least one item there.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "full_room_with_owned_item",
+          "room": "R07"
+        }
+      },
+      "event_key": "estate_sale"
+    },
+    {
+      "id": "O14",
+      "row": 18,
+      "copies": 1,
+      "goal": {
+        "name": "Fully furnished / laundry",
+        "condition": "At settlement, the laundry is full and you own at least one item there.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "full_room_with_owned_item",
+          "room": "R08"
+        }
+      },
+      "event_key": "night_market"
+    },
+    {
+      "id": "O15",
+      "row": 19,
+      "copies": 1,
+      "goal": {
+        "name": "Fully furnished / garage",
+        "condition": "At settlement, the garage is full and you own at least one item there.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "full_room_with_owned_item",
+          "room": "R09"
+        }
+      },
+      "event_key": "rearrange"
+    },
+    {
+      "id": "O16",
+      "row": 20,
+      "copies": 1,
+      "goal": {
+        "name": "Shared space / kitchen",
+        "condition": "At settlement, you and another player each own an item in the kitchen.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_alongside_other",
+          "room": "R05"
+        }
+      },
+      "event_key": "cash_in_hand"
+    },
+    {
+      "id": "O17",
+      "row": 21,
+      "copies": 1,
+      "goal": {
+        "name": "Shared space / living room",
+        "condition": "At settlement, you and another player each own an item in the living room.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_alongside_other",
+          "room": "R06"
+        }
+      },
+      "event_key": "showroom"
+    },
+    {
+      "id": "O18",
+      "row": 22,
+      "copies": 1,
+      "goal": {
+        "name": "Shared space / bathroom",
+        "condition": "At settlement, you and another player each own an item in the bathroom.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_alongside_other",
+          "room": "R07"
+        }
+      },
+      "event_key": "rent_fundraiser"
+    },
+    {
+      "id": "O19",
+      "row": 23,
+      "copies": 1,
+      "goal": {
+        "name": "Shared space / laundry",
+        "condition": "At settlement, you and another player each own an item in the laundry.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_alongside_other",
+          "room": "R08"
+        }
+      },
+      "event_key": "room_makeover"
+    },
+    {
+      "id": "O20",
+      "row": 24,
+      "copies": 1,
+      "goal": {
+        "name": "Shared space / garage",
+        "condition": "At settlement, you and another player each own an item in the garage.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_alongside_other",
+          "room": "R09"
+        }
+      },
+      "event_key": "group_order"
+    },
+    {
+      "id": "O21",
+      "row": 25,
+      "copies": 1,
+      "goal": {
+        "name": "House repairs / kitchen",
+        "condition": "At settlement, own an installed amenity in the kitchen.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Amenity",
+          "room": "R05"
+        }
+      },
+      "event_key": "odd_jobs"
+    },
+    {
+      "id": "O22",
+      "row": 26,
+      "copies": 1,
+      "goal": {
+        "name": "House repairs / living room",
+        "condition": "At settlement, own an installed amenity in the living room.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Amenity",
+          "room": "R06"
+        }
+      },
+      "event_key": "guest_pass"
+    },
+    {
+      "id": "O23",
+      "row": 27,
+      "copies": 1,
+      "goal": {
+        "name": "House repairs / bathroom",
+        "condition": "At settlement, own an installed amenity in the bathroom.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Amenity",
+          "room": "R07"
+        }
+      },
+      "event_key": "change_of_plans"
+    },
+    {
+      "id": "O24",
+      "row": 28,
+      "copies": 1,
+      "goal": {
+        "name": "House repairs / laundry",
+        "condition": "At settlement, own an installed amenity in the laundry.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Amenity",
+          "room": "R08"
+        }
+      },
+      "event_key": "free_pickup"
+    },
+    {
+      "id": "O25",
+      "row": 29,
+      "copies": 1,
+      "goal": {
+        "name": "House repairs / garage",
+        "condition": "At settlement, own an installed amenity in the garage.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_room",
+          "type": "Amenity",
+          "room": "R09"
+        }
+      },
+      "event_key": "mutual_aid"
+    },
+    {
+      "id": "O26",
+      "row": 30,
+      "copies": 1,
+      "goal": {
+        "name": "Change of address",
+        "condition": "On your turn, swap your bedroom with a housemate in a single agreed trade.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "swap_bedrooms",
+          "with": "other",
+          "single_trade": true
+        }
+      },
+      "event_key": "payday"
+    },
+    {
+      "id": "O27",
+      "row": 31,
+      "copies": 1,
+      "goal": {
+        "name": "New flatmate",
+        "condition": "At settlement, share a sleeping room with another housemate.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "share_sleeping_room",
+          "min_others": 1
+        }
+      },
+      "event_key": "swap_meet"
+    },
+    {
+      "id": "O28",
+      "row": 32,
+      "copies": 1,
+      "goal": {
+        "name": "Spread out",
+        "condition": "At settlement, own installed items in three different rooms.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_in_distinct_rooms",
+          "count": 3,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "delivery_van"
+    },
+    {
+      "id": "O29",
+      "row": 33,
+      "copies": 1,
+      "goal": {
+        "name": "Home office",
+        "condition": "At settlement, own an installed bedroom amenity and bedroom décor.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_bedroom_types",
+          "types": [
+            "Amenity",
+            "Décor"
+          ],
+          "same_room": true
+        }
+      },
+      "event_key": "open_workshop"
+    },
+    {
+      "id": "O30",
+      "row": 34,
+      "copies": 1,
+      "goal": {
+        "name": "Matching set",
+        "condition": "At settlement, own two installed décor cards in one room.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_items",
+          "type": "Décor",
+          "same_room": true,
+          "count": 2,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "neighbourly_favour"
+    },
+    {
+      "id": "O31",
+      "row": 35,
+      "copies": 1,
+      "goal": {
+        "name": "Flea market",
+        "condition": "On your turn, sell two furnishings to a housemate for cash in a single trade.",
+        "vp": 3,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "sell_furnishings",
+          "count": 2,
+          "recipient": "same_other",
+          "payment": "cash",
+          "single_trade": true,
+          "zones": [
+            "held",
+            "installed"
+          ],
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "estate_sale"
+    },
+    {
+      "id": "O32",
+      "row": 36,
+      "copies": 1,
+      "goal": {
+        "name": "Cash buffer",
+        "condition": "After paying rent, hold at least $10.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "cash_at_least",
+          "amount": 10
+        }
+      },
+      "event_key": "night_market"
+    },
+    {
+      "id": "O33",
+      "row": 37,
+      "copies": 1,
+      "goal": {
+        "name": "Big spender",
+        "condition": "On your turn, pay at least $4 of your own money to install one item.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "own_install_spending",
+          "min": 4,
+          "items": 1
+        }
+      },
+      "event_key": "rearrange"
+    },
+    {
+      "id": "O34",
+      "row": 38,
+      "copies": 1,
+      "goal": {
+        "name": "Helping hand",
+        "condition": "On your turn, pay for access to another player’s amenity and use it.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "pay_then_use_amenity",
+          "owner": "other",
+          "min_access_payment": 1
+        }
+      },
+      "event_key": "cash_in_hand"
+    },
+    {
+      "id": "O35",
+      "row": 39,
+      "copies": 1,
+      "goal": {
+        "name": "Common cause",
+        "condition": "On your turn, resolve an event funded by you and at least one other player.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "resolve_shared_event",
+          "self_funds": true,
+          "min_other_funders": 1
+        }
+      },
+      "event_key": "showroom"
+    },
+    {
+      "id": "O36",
+      "row": 40,
+      "copies": 1,
+      "goal": {
+        "name": "Property portfolio",
+        "condition": "At settlement, control two communal rooms.",
+        "vp": 4,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "control_communal_rooms",
+          "count": 2,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "rent_fundraiser"
+    },
+    {
+      "id": "O37",
+      "row": 41,
+      "copies": 1,
+      "goal": {
+        "name": "Collector",
+        "condition": "At settlement, own three installed décor cards.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_items",
+          "type": "Décor",
+          "count": 3,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "room_makeover"
+    },
+    {
+      "id": "O38",
+      "row": 42,
+      "copies": 1,
+      "goal": {
+        "name": "Open house",
+        "condition": "At settlement, own installed items in two different bedrooms.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_in_distinct_rooms",
+          "tag": "Bedroom",
+          "count": 2,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "group_order"
+    },
+    {
+      "id": "O39",
+      "row": 43,
+      "copies": 1,
+      "goal": {
+        "name": "Small footprint",
+        "condition": "At settlement, own three installed one-slot items.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_items",
+          "slots_each": 1,
+          "count": 3,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "odd_jobs"
+    },
+    {
+      "id": "O40",
+      "row": 44,
+      "copies": 1,
+      "goal": {
+        "name": "Heavy lifting",
+        "condition": "At settlement, own two installed two-slot items.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_items",
+          "slots_each": 2,
+          "count": 2,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "guest_pass"
+    },
+    {
+      "id": "O41",
+      "row": 45,
+      "copies": 1,
+      "goal": {
+        "name": "Packed house",
+        "condition": "At settlement, your sleeping room has every furnishing slot filled.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "sleeping_room_full",
+          "subject": "current_sleeping_location"
+        }
+      },
+      "event_key": "change_of_plans"
+    },
+    {
+      "id": "O42",
+      "row": 46,
+      "copies": 1,
+      "goal": {
+        "name": "Room service",
+        "condition": "At settlement, own an installed item in another player’s sleeping room where you do not live.",
+        "vp": 2,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "own_item_in_other_sleeping_room",
+          "self_resident": false
+        }
+      },
+      "event_key": "free_pickup"
+    },
+    {
+      "id": "O43",
+      "row": 47,
+      "copies": 1,
+      "goal": {
+        "name": "Downsizing",
+        "condition": "On your turn, move from a larger bedroom to a smaller one in a trade. Compare printed slots.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "downsize_bedroom",
+          "compare": "printed_slots",
+          "in_trade": true
+        }
+      },
+      "event_key": "mutual_aid"
+    },
+    {
+      "id": "O44",
+      "row": 48,
+      "copies": 1,
+      "goal": {
+        "name": "Split the bill",
+        "condition": "On your turn, lower your rent share by at least $2 in an agreed redistribution.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "reduce_rent",
+          "min_reduction": 2,
+          "in_trade": true
+        }
+      },
+      "event_key": "moving_day"
+    },
+    {
+      "id": "O45",
+      "row": 49,
+      "copies": 1,
+      "goal": {
+        "name": "Fresh start",
+        "condition": "On your turn, relocate an installed item you own to a different room.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "relocate_owned",
+          "different_room": true
+        }
+      },
+      "event_key": "garage_sale"
+    },
+    {
+      "id": "O46",
+      "row": 50,
+      "copies": 1,
+      "goal": {
+        "name": "Second-hand deal",
+        "condition": "On your turn, buy an installed furnishing from another player for cash.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "buy_installed",
+          "from": "other",
+          "payment": "cash"
+        }
+      },
+      "event_key": "house_party"
+    },
+    {
+      "id": "O47",
+      "row": 51,
+      "copies": 1,
+      "goal": {
+        "name": "Trade secrets",
+        "condition": "On your turn, exchange a different Opportunity for a Furnishing in a single trade.",
+        "vp": 2,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "swap_opportunity_for_furnishing",
+          "exclude_scoring_card": true,
+          "single_trade": true
+        }
+      },
+      "event_key": "overtime"
+    },
+    {
+      "id": "O48",
+      "row": 52,
+      "copies": 1,
+      "goal": {
+        "name": "Out of the box",
+        "condition": "On your turn, install a furnishing acquired from another player on that same turn.",
+        "vp": 3,
+        "timing": "own_turn_transaction",
+        "predicate": {
+          "op": "install_acquired",
+          "from": "other",
+          "same_turn": true
+        }
+      },
+      "event_key": "flatpack_weekend"
+    },
+    {
+      "id": "O49",
+      "row": 53,
+      "copies": 1,
+      "goal": {
+        "name": "Couch surfing",
+        "condition": "At settlement, occupy the living room using the Sofa bed.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "sleep_using_bed",
+          "room": "R06",
+          "furnishing": "F26"
+        }
+      },
+      "event_key": "spring_clean"
+    },
+    {
+      "id": "O50",
+      "row": 54,
+      "copies": 1,
+      "goal": {
+        "name": "Double shift",
+        "condition": "After paying rent, hold at least $6 and own two installed amenities.",
+        "vp": 3,
+        "timing": "paid_settlement",
+        "predicate": {
+          "op": "cash_and_amenities",
+          "min_cash": 6,
+          "installed_amenities": 2,
+          "comparison": "at_least"
+        }
+      },
+      "event_key": "clearance_sale"
+    }
+  ]
+}

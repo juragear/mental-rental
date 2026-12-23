@@ -1,0 +1,98 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+* {box-sizing:border-box}
+body {font:14px system-ui;margin:0;background:#faf8f0;color:#173e36}
+header,nav,section {padding:13px 18px}
+header {background:#15483e;color:white}
+h2 {margin:6px 0;font-size:21px}
+nav, .line {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.line {justify-content:space-between}
+button,select {font:inherit;color:inherit;border:1px solid #8ba79d;border-radius:6px;background:white;padding:6px 10px;cursor:pointer}
+button:disabled {opacity:.45}
+#play {background:#e7ad52;border-color:#e7ad52;min-width:68px}
+input {accent-color:#157a65;cursor:pointer}
+#slider {flex:1;min-width:90px}
+section {padding-top:0;overflow:auto}
+table {width:100%;border-collapse:collapse;font-size:13px}
+th,td {padding:8px 6px;text-align:left;border-bottom:1px solid #d7dbcf}
+th {font-size:12px;color:#45645b}
+tr.current {background:#f8e3bc}
+td:nth-child(4) {font-weight:bold}
+small {font:12px ui-monospace,monospace}
+footer {margin-top:13px;color:#49655c}
+</style>
+<header>
+<div class="line"><span id="time"></span><span id="result"></span></div>
+<h2 id="title"></h2>
+<div id="detail"></div>
+</header>
+<nav>
+<button id="prev">← Back</button><button id="play">Play</button><button id="next">Next →</button>
+<input type="range" id="slider" min="0" value="0" aria-label="Replay position">
+<select id="jump" aria-label="Jump to month"></select>
+</nav>
+<section>
+<div class="line"><strong id="step"></strong>
+<select id="view" aria-label="Player details">
+<option value="items">Installed items</option><option value="controls">Room control</option>
+<option value="hand">Private hands</option><option value="goals">Banked goals</option></select></div>
+<table><thead><tr><th>Seat</th><th>Bedroom</th><th>Rent</th><th>Cash</th><th>Change</th><th>VP</th><th id="column"></th></tr></thead>
+<tbody id="players"></tbody></table>
+<footer class="line"><span id="event"></span><small id="hash"></small></footer>
+</section>
+<script>
+const steps=__STEPS__;
+const byId=id=>document.getElementById(id);
+const slider=byId('slider'), jump=byId('jump'), view=byId('view');
+slider.max=steps.length-1;
+let timer;
+for (const month of new Set(steps.map(s=>s.month))) {
+    jump.add(new Option('Month '+month,month));
+}
+function stop() {
+    clearInterval(timer);
+    timer=null;
+    byId('play').textContent='Play';
+}
+function show(index) {
+    slider.value=index;
+    const s=steps[+slider.value];
+    jump.value=s.month;
+    byId('time').textContent='Month '+s.month+'   /   Round '+s.round+'   /   Turn '+s.turn;
+    byId('result').textContent=s.status==='running' ? s.strikes+' strikes' : s.winner ? 'Winner   '+s.winner : 'Evicted';
+    for(const key of ['title','detail']) byId(key).textContent=s[key];
+    byId('step').textContent='Event '+s.seq+' of '+(steps.at(-1).seq+1);
+    byId('column').textContent=view.selectedOptions[0].text;
+    const body=byId('players');
+    body.replaceChildren();
+    for (const p of s.players) {
+        const row=body.insertRow();
+        if(p.player===s.actor) row.className='current';
+        const delta=p.delta>0?'+'+p.delta:p.delta||'—';
+        const cells=[p.player,p.room,'$'+p.rent,'$'+p.cash,delta,p.points,p[view.value].join(', ')||'—'];
+        for (const value of cells) row.insertCell().textContent=value;
+    }
+    byId('event').textContent=s.kind;
+    byId('hash').textContent='State '+s.hash.slice(0,14);
+    byId('prev').disabled=+slider.value===0;
+    byId('next').disabled=slider.value===slider.max;
+    if (byId('next').disabled) stop();
+}
+function seek(index) {
+    stop();
+    show(index);
+}
+byId('prev').onclick=()=>seek(+slider.value-1);
+byId('next').onclick=()=>seek(+slider.value+1);
+slider.oninput=()=>seek(+slider.value);
+jump.onchange=()=>seek(steps.findIndex(s=>s.month===+jump.value));
+view.onchange=()=>show(+slider.value);
+byId('play').onclick=()=>{
+    if(timer) return stop();
+    if(slider.value===slider.max) show(0);
+    byId('play').textContent='Pause';
+    timer=setInterval(()=>show(+slider.value+1),1000);
+};
+show(0);
+</script>

@@ -1,0 +1,8 @@
+{
+  "balanced": {},
+  "saver": {"options": 1.7, "cash": 1.1, "trade": 0.4, "safety": 1.2},
+  "broker": {"trade": 1.9, "trust": 1.4, "cash": 1.1, "position": 0.8},
+  "controller": {"position": 2.0, "competition": 1.4, "cash": 0.9, "trust": 0.8},
+  "builder": {"progress": 1.35, "position": 0.6, "cash": 0.85, "options": 0.8},
+  "opportunist": {"competition": 1.6, "safety": 0.42, "trust": 0.3, "cash": 1.25, "trade": 1.25}
+}

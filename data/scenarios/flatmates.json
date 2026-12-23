@@ -1,0 +1,10 @@
+{
+  "id": "house-table-v4",
+  "edition": 4,
+  "ask_first": true,
+  "open_rescue": true,
+  "room_income": true,
+  "changes": {
+    "fund": {"O18": 5, "O36": 10}
+  }
+}
